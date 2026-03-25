@@ -1,0 +1,190 @@
+<?php
+require_once __DIR__ . '/../backend/config.php';
+$loggedIn = isLoggedIn();
+$dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php') : '../index.php';
+$sent = false; $error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name    = htmlspecialchars(trim($_POST['name']    ?? ''));
+    $email   = htmlspecialchars(trim($_POST['email']   ?? ''));
+    $subject = htmlspecialchars(trim($_POST['subject'] ?? ''));
+    $message = htmlspecialchars(trim($_POST['message'] ?? ''));
+    if ($name && $email && $subject && $message) {
+        $db = getDB();
+        $db->prepare('INSERT INTO activity_logs (user_id, action, description, ip_address) VALUES (?, ?, ?, ?)')
+           ->execute([
+               isLoggedIn() ? $_SESSION['user_id'] : null,
+               'CONTACT_FORM',
+               "Contact from {$name} ({$email}): {$subject}",
+               $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+           ]);
+        $sent = true;
+    } else {
+        $error = 'Please fill in all fields.';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us — Autonova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh}
+.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-link{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-link:hover{color:var(--accent2)}
+.nav-cta{font-size:.72rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117;padding:.42rem .95rem;border-radius:4px;text-decoration:none;font-weight:500;letter-spacing:.08em}
+.hero{padding:4.5rem 2rem 3.5rem;text-align:center;background:linear-gradient(160deg,#0d1117,#0f1825 60%,#0d1117)}
+.hero-eyebrow{font-size:.62rem;color:var(--accent);letter-spacing:.35em;text-transform:uppercase;margin-bottom:1rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:#fff;margin-bottom:.8rem}
+.hero-sub{font-size:.85rem;color:var(--muted);max-width:460px;margin:0 auto}
+.main{max-width:1020px;margin:0 auto;padding:3.5rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem}
+.info-col h2{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:300;color:#fff;margin-bottom:.5rem}
+.info-col p{font-size:.83rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem}
+.contact-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.7rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s}
+.contact-card:hover{border-color:rgba(201,168,76,.18)}
+.cc-icon{width:38px;height:38px;border-radius:8px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cc-label{font-size:.6rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.2rem}
+.cc-value{font-size:.82rem;color:#fff}
+.cc-sub{font-size:.68rem;color:var(--muted);margin-top:.12rem}
+.hours{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:1.1rem 1.3rem;margin-top:.7rem}
+.hours-title{font-size:.6rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem}
+.hour-row{display:flex;justify-content:space-between;font-size:.78rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.hour-row:last-child{border-bottom:none}
+.hour-day{color:var(--muted)}.hour-time{color:#fff}
+.form-col{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:1.8rem}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:#fff;margin-bottom:.35rem}
+.form-sub{font-size:.75rem;color:var(--muted);margin-bottom:1.5rem}
+.form-row{margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1rem}
+.lbl{display:block;font-size:.61rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.4rem}
+.inp,.sel,.txtarea{width:100%;background:var(--navy3);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.68rem .95rem;border-radius:5px;outline:none;transition:border-color .2s}
+.inp:focus,.sel:focus,.txtarea:focus{border-color:rgba(201,168,76,.45)}
+.inp::placeholder,.txtarea::placeholder{color:#3d4657}
+.sel option{background:var(--navy3)}
+.txtarea{resize:vertical;min-height:120px}
+.btn-submit{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.95rem;border:none;border-radius:5px;cursor:pointer;transition:opacity .2s;margin-top:.5rem}
+.btn-submit:hover{opacity:.88}
+.alert-success{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#2ecc71;padding:1.2rem;border-radius:7px;font-size:.85rem;text-align:center}
+.alert-error{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080;padding:.7rem .9rem;border-radius:5px;font-size:.8rem;margin-bottom:.9rem}
+.footer-note{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:var(--muted)}
+.footer-note a{color:var(--accent2);text-decoration:none}
+@media(max-width:768px){.main{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="<?= $dash ?>" class="nav-brand">AUTONOVA</a>
+  <div class="nav-links">
+    <a href="<?= $dash ?>" class="nav-link">← <?= $loggedIn ? 'Dashboard' : 'Home' ?></a>
+    <?php if (!$loggedIn): ?>
+      <a href="register.php" class="nav-cta">Get Started</a>
+    <?php endif; ?>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Get in Touch</div>
+  <h1 class="hero-title">Contact Us</h1>
+  <p class="hero-sub">Have a question about a booking, a service, or your account? We're here to help.</p>
+</div>
+
+<div class="main">
+  <div class="info-col">
+    <h2>We'd love to hear from you</h2>
+    <p>Whether it's a billing question, technical issue, or feedback about our service — our team responds to all messages within one business day.</p>
+
+    <div class="contact-card">
+      <div class="cc-icon">📍</div>
+      <div>
+        <div class="cc-label">Location</div>
+        <div class="cc-value">Beirut, Lebanon</div>
+        <div class="cc-sub">Main service centre</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">✉️</div>
+      <div>
+        <div class="cc-label">Email</div>
+        <div class="cc-value">support@autonova.com</div>
+        <div class="cc-sub">Response within 24 hours</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">📞</div>
+      <div>
+        <div class="cc-label">Phone</div>
+        <div class="cc-value">+961 1 234 567</div>
+        <div class="cc-sub">Mon–Sat, 8 AM – 6 PM</div>
+      </div>
+    </div>
+
+    <div class="hours">
+      <div class="hours-title">Operating Hours</div>
+      <div class="hour-row"><span class="hour-day">Monday – Friday</span><span class="hour-time">8:00 AM – 6:00 PM</span></div>
+      <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">9:00 AM – 4:00 PM</span></div>
+      <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time" style="color:var(--muted)">Closed</span></div>
+    </div>
+  </div>
+
+  <div class="form-col">
+    <?php if ($sent): ?>
+      <div class="alert-success">
+        <div style="font-size:1.8rem;margin-bottom:.5rem">✓</div>
+        <strong>Message received!</strong><br>
+        Thank you for reaching out. We've logged your message and will get back to you within one business day.
+      </div>
+    <?php else: ?>
+      <div class="form-title">Send a Message</div>
+      <div class="form-sub">All fields are required. We read every message personally.</div>
+      <?php if ($error): ?><div class="alert-error"><?= $error ?></div><?php endif; ?>
+      <form method="POST">
+        <div class="form-grid">
+          <div>
+            <label class="lbl">Your Name</label>
+            <input class="inp" type="text" name="name" placeholder="Full name" value="<?= $loggedIn ? htmlspecialchars($_SESSION['full_name']) : '' ?>" required>
+          </div>
+          <div>
+            <label class="lbl">Email Address</label>
+            <input class="inp" type="email" name="email" placeholder="you@example.com" value="<?= $loggedIn ? htmlspecialchars($_SESSION['email']) : '' ?>" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="lbl">Subject</label>
+          <select class="sel" name="subject" required>
+            <option value="">— Select a topic —</option>
+            <option>Booking Question</option>
+            <option>Payment Issue</option>
+            <option>Service Feedback</option>
+            <option>Technical Problem</option>
+            <option>Account Help</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="lbl">Message</label>
+          <textarea class="txtarea" name="message" placeholder="Describe your question or issue in detail..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    <?php endif; ?>
+  </div>
+</div>
+
+<div class="footer-note">
+  © <?= date('Y') ?> Autonova. &nbsp;·&nbsp;
+  <a href="terms.php">Terms</a> &nbsp;·&nbsp;
+  <a href="privacy.php">Privacy</a> &nbsp;·&nbsp;
+  <a href="faq.php">FAQ</a>
+</div>
+
+</body>
+</html>
