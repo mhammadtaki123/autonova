@@ -1163,5 +1163,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     });
 });
 </script>
+<script src="frontend/assets/js/theme.js"></script>
 </body>
 </html>

@@ -1312,5 +1312,6 @@ window.reviewAction = async function(id, action) {
 
 
 </script>
+<script src="../../assets/js/theme.js"></script>
 </body>
 </html>

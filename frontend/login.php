@@ -18,278 +18,442 @@ if (isLoggedIn()) {
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
     <style>
         /* Login Page Specific Styles */
-        body {
+        .auth-split {
+            display: flex;
             min-height: 100vh;
-            display: flex;
-            overflow: hidden;
         }
 
-        .left-panel {
-            width: 55%;
-            position: relative;
+        .auth-split-left {
+            flex: 1;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 50%, #1a365d 100%);
+            color: white;
+            position: relative;
             overflow: hidden;
         }
 
-        .left-panel::before {
+        .auth-split-left::before {
             content: '';
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 80% 60% at 30% 50%, #1a2540 0%, transparent 70%),
-                radial-gradient(ellipse 60% 80% at 70% 80%, #0f1a2e 0%, transparent 60%);
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
 
-        .wave-svg {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            opacity: 0.18;
-        }
-
-        .wave-svg2 {
-            position: absolute;
-            bottom: 30px;
-            left: 0;
-            width: 100%;
-            opacity: 0.10;
-        }
-
-        .brand-block {
-            position: relative;
-            z-index: 2;
+        .auth-split-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             padding: 3rem;
-            text-align: left;
+            background: #ffffff;
         }
 
-        .brand-name {
-            font-family: var(--font-heading);
-            font-size: clamp(3.5rem, 6vw, 5.5rem);
+        .auth-brand-large {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
             font-weight: 300;
-            color: #fff;
-            letter-spacing: 0.12em;
-            line-height: 1;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
         }
 
-        .brand-tagline {
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: var(--text-secondary);
-            letter-spacing: 0.3em;
+        .auth-brand-large span {
+            color: #d4a574;
+        }
+
+        .auth-tagline {
+            font-size: 1rem;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            margin-top: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
         }
 
-        .brand-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-            max-width: 300px;
+        .auth-features {
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 400px;
         }
 
-        .decorative-circle {
-            position: absolute;
-            border-radius: 50%;
-            border: 1px solid rgba(201, 168, 76, 0.08);
+        .auth-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .right-panel {
-            width: 45%;
+        .auth-feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(212, 165, 116, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
-            background: var(--navy-800);
-            position: relative;
+            font-size: 1.5rem;
         }
 
-        .right-panel::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 1px;
-            height: 100%;
-            background: linear-gradient(180deg,
-                transparent 0%,
-                rgba(201, 168, 76, 0.3) 30%,
-                rgba(201, 168, 76, 0.3) 70%,
-                transparent 100%);
+        .auth-feature-text h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
         }
 
-        .form-card {
+        .auth-feature-text p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Right side form styles */
+        .auth-card {
             width: 100%;
-            max-width: 380px;
+            max-width: 440px;
         }
 
-        .form-title {
-            font-family: var(--font-heading);
-            font-size: 2.2rem;
-            font-weight: 300;
-            color: #fff;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.4rem;
-        }
-
-        .form-subtitle {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
+        .auth-header {
+            text-align: center;
             margin-bottom: 2.5rem;
         }
 
-        .input-wrap { position: relative; }
+        .auth-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 400;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #1f2937;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
 
         .eye-btn {
             position: absolute;
-            right: 0.85rem;
+            right: 1rem;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
             cursor: pointer;
-            color: var(--text-secondary);
-            padding: 0;
-            line-height: 1;
+            color: #9ca3af;
+            padding: 0.25rem;
             transition: color 0.2s;
         }
 
-        .eye-btn:hover { color: var(--accent-light); }
-        .eye-btn svg { width: 17px; height: 17px; display: block; }
-        .form-input.has-eye { padding-right: 2.8rem; }
+        .eye-btn:hover {
+            color: #4b5563;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #3b82f6;
+        }
 
         .forgot-link {
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            float: right;
-            margin-top: -0.8rem;
-            margin-bottom: 0.8rem;
+            font-size: 0.875rem;
+            color: #3b82f6;
+            font-weight: 500;
             transition: color 0.2s;
         }
 
-        .forgot-link:hover { color: var(--accent-light); }
+        .forgot-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
 
-        .link-register {
-            display: block;
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: white;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 12px -2px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        .auth-footer {
             text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
         }
 
-        .link-register a {
-            color: var(--accent-light);
-            text-decoration: none;
+        .auth-footer p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: #3b82f6;
+            font-weight: 600;
             transition: color 0.2s;
         }
 
-        .link-register a:hover { color: #fff; }
+        .auth-footer a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
 
-        .form-card { animation: fadeUp 0.5s ease both; }
-        .brand-block { animation: fadeUp 0.5s ease 0.15s both; }
+        /* Alert styles */
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
 
-        @media (max-width: 768px) {
-            body { flex-direction: column; }
-            .left-panel  { width: 100%; min-height: 200px; padding: 2rem; }
-            .right-panel { width: 100%; border-top: 1px solid rgba(201, 168, 76, 0.15); }
-            .right-panel::before { display: none; }
-            .brand-name  { font-size: 3rem; }
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .auth-split {
+                flex-direction: column;
+            }
+
+            .auth-split-left {
+                min-height: 280px;
+                padding: 2rem;
+            }
+
+            .auth-split-right {
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-brand-large {
+                font-size: 2.5rem;
+            }
+
+            .auth-features {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .auth-title {
+                font-size: 1.75rem;
+            }
+
+            .auth-card {
+                padding: 0 0.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="left-panel">
-    <div class="decorative-circle" style="width:400px;height:400px;top:-100px;left:-100px;"></div>
-    <div class="decorative-circle" style="width:250px;height:250px;bottom:80px;right:40px;border-color:rgba(201,168,76,.05)"></div>
+<div class="auth-split">
+    <!-- Left Panel -->
+    <div class="auth-split-left">
+        <div class="auth-brand-large">AUTO<span>NOVA</span></div>
+        <p class="auth-tagline">Precision Vehicle Services</p>
 
-    <svg class="wave-svg" viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#c9a84c" d="M0,100 C360,160 1080,40 1440,100 L1440,200 L0,200 Z"/>
-    </svg>
-    <svg class="wave-svg2" viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#c9a84c" d="M0,80 C480,140 960,20 1440,80 L1440,200 L0,200 Z"/>
-    </svg>
-
-    <div class="brand-block">
-        <div class="brand-name">AUTONOVA</div>
-        <div class="brand-tagline">Precision Vehicle Services</div>
-        <div class="gold-line"></div>
-        <p class="brand-desc">
-            A modern platform connecting car owners with expert repair services.
-            Book, track, and manage your vehicle care — all in one place.
-        </p>
-        <div style="margin-top:2.5rem; display:flex; gap:2rem;">
-            <div>
-                <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;font-weight:300;">7+</div>
-                <div style="font-size:.65rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;">Services</div>
+        <div class="auth-features">
+            <div class="auth-feature">
+                <div class="auth-feature-icon">⚡</div>
+                <div class="auth-feature-text">
+                    <h3>Quick & Easy Booking</h3>
+                    <p>Book your service in under 2 minutes</p>
+                </div>
             </div>
-            <div style="width:1px;background:rgba(255,255,255,.07)"></div>
-            <div>
-                <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;font-weight:300;">24/7</div>
-                <div style="font-size:.65rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;">Booking</div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">🔒</div>
+                <div class="auth-feature-text">
+                    <h3>Secure Payments</h3>
+                    <p>Your data is always protected</p>
+                </div>
             </div>
-            <div style="width:1px;background:rgba(255,255,255,.07)"></div>
-            <div>
-                <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;font-weight:300;">Live</div>
-                <div style="font-size:.65rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;">Tracking</div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">📱</div>
+                <div class="auth-feature-text">
+                    <h3>Live Tracking</h3>
+                    <p>Monitor your vehicle's progress</p>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="right-panel">
-    <div class="form-card">
-        <div class="form-title">Welcome back</div>
-        <div class="form-subtitle">Sign in to your account</div>
+    <!-- Right Panel -->
+    <div class="auth-split-right">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to access your account</p>
+            </div>
 
-        <div class="alert alert-error"   id="alertError"></div>
-        <div class="alert alert-success" id="alertSuccess"></div>
+            <div class="alert alert-error" id="alertError"></div>
+            <div class="alert alert-success" id="alertSuccess"></div>
 
-        <div class="input-group">
-            <label class="input-label" for="email">Email Address</label>
-            <input class="input-field" type="email" id="email"
-                   placeholder="you@example.com" autocomplete="email" required>
-        </div>
+            <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
 
-        <div class="input-group">
-            <label class="input-label" for="password">Password</label>
-            <div class="input-wrap">
-                <input class="input-field has-eye" type="password" id="password"
-                       placeholder="••••••••" autocomplete="current-password" required>
-                <button class="eye-btn" type="button" id="eyeBtn" onclick="togglePassword()">
-                    <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                    </svg>
-                    <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                        <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
-                        <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
-                        <line x1="1" y1="1" x2="23" y2="23"/>
-                    </svg>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrap">
+                        <input class="form-input" type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="eye-btn" onclick="togglePassword()" aria-label="Toggle password visibility">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember" id="remember">
+                        Remember me
+                    </label>
+                    <a href="forgot_password.php" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btnLogin">
+                    Sign In
                 </button>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.php">Create one</a></p>
             </div>
         </div>
-
-        <a href="forgot_password.php" class="forgot-link">Forgot password?</a>
-
-        <button class="btn-login" id="btnLogin" onclick="handleLogin()">
-            Sign In
-        </button>
-
-        <div class="divider">
-            <div class="divider-line"></div>
-            <span class="divider-text">or</span>
-            <div class="divider-line"></div>
-        </div>
-
-        <p class="link-register">
-            Don't have an account? <a href="register.php">Create one</a>
-        </p>
-
-
     </div>
 </div>
 
@@ -314,20 +478,27 @@ async function handleLogin() {
     formData.append('email',    email);
     formData.append('password', password);
 
-    const res  = await fetch('../backend/auth.php', { method: 'POST', body: formData });
-    const text = await res.text();
-    let data;
     try {
-        const j = text.indexOf('{');
-        data = JSON.parse(j >= 0 ? text.slice(j) : '{}');
-    } catch (_) {
-        data = { success: false, message: 'Something went wrong. Please try again.' };
-    }
-    if (data.success) {
-        showAlert('success', 'Login successful! Redirecting...');
-        setTimeout(() => window.location.href = data.redirect, 800);
-    } else {
-        showAlert('error', data.message || 'Invalid email or password.');
+        const res  = await fetch('../backend/auth.php', { method: 'POST', body: formData });
+        const text = await res.text();
+        let data;
+        try {
+            const j = text.indexOf('{');
+            data = JSON.parse(j >= 0 ? text.slice(j) : '{}');
+        } catch (_) {
+            data = { success: false, message: 'Something went wrong. Please try again.' };
+        }
+
+        if (data.success) {
+            showAlert('success', 'Login successful! Redirecting...');
+            setTimeout(() => window.location.href = data.redirect, 800);
+        } else {
+            showAlert('error', data.message || 'Invalid email or password.');
+            btn.disabled = false;
+            btn.innerHTML = 'Sign In';
+        }
+    } catch (err) {
+        showAlert('error', 'Network error. Please try again.');
         btn.disabled = false;
         btn.innerHTML = 'Sign In';
     }
@@ -335,23 +506,16 @@ async function handleLogin() {
 
 function togglePassword() {
     const input  = document.getElementById('password');
-    const open   = document.getElementById('eyeOpen');
-    const closed = document.getElementById('eyeClosed');
-    const show   = input.type === 'password';
-    input.type        = show ? 'text' : 'password';
-    open.style.display   = show ? 'none'  : 'block';
-    closed.style.display = show ? 'block' : 'none';
+    const type   = input.type === 'password' ? 'text' : 'password';
+    input.type   = type;
 }
-
-document.addEventListener('keydown', e => {
-    if (e.key === 'Enter') handleLogin();
-});
 
 function showAlert(type, msg) {
     const el = document.getElementById(type === 'error' ? 'alertError' : 'alertSuccess');
     el.textContent = msg;
     el.style.display = 'block';
 }
+
 function hideAlerts() {
     document.getElementById('alertError').style.display   = 'none';
     document.getElementById('alertSuccess').style.display = 'none';

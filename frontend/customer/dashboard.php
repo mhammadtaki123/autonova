@@ -1668,5 +1668,6 @@ function toggleSidebar() {
   s.classList.toggle('open'); o.style.display = s.classList.contains('open') ? 'block' : 'none';
 }
 </script>
+<script src="../../assets/js/theme.js"></script>
 </body>
 </html>
