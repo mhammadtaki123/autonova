@@ -12,45 +12,78 @@ $dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh;line-height:1.7}
-.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
-.nav-back{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s}
-.nav-back:hover{color:var(--accent2)}
-.hero{background:linear-gradient(135deg,#0d1117,#0f1825,#0d1117);border-bottom:1px solid rgba(255,255,255,.04);padding:4rem 2rem 3rem;text-align:center}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh;line-height:1.7}
+.topnav{background:var(--bg-elevated);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
+.nav-back{font-size:.75rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--accent)}
+
+        .hero {
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5rem 2rem;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .hero::before {
+            background: 
+                radial-gradient(ellipse 70% 60% at 50% 0%, #131d30 0%, transparent 75%),
+                radial-gradient(ellipse 50% 70% at 80% 50%, #0e1824 0%, transparent 60%),
+                var(--bg-primary);
+        }
+        [data-theme="light"] .hero::before {
+            background: 
+                
+                
+                var(--bg-primary);
+        }
+        .hero-content { position: relative; z-index: 1; }
+    
 .hero-eyebrow{font-size:.62rem;color:var(--accent);letter-spacing:.35em;text-transform:uppercase;margin-bottom:1rem}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:#fff;margin-bottom:.8rem}
-.hero-sub{font-size:.83rem;color:var(--muted);max-width:500px;margin:0 auto}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--text-primary);margin-bottom:.8rem}
+.hero-sub{font-size:.83rem;color:var(--text-muted);max-width:500px;margin:0 auto}
 .hero-meta{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
-.hero-meta span{font-size:.7rem;color:var(--muted)}
+.hero-meta span{font-size:.7rem;color:var(--text-muted)}
 .container{max-width:780px;margin:0 auto;padding:3rem 1.5rem 5rem}
-.toc{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-left:3px solid var(--accent);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:2.5rem}
+.toc{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-left:3px solid var(--accent);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:2.5rem}
 .toc-title{font-size:.62rem;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.9rem}
 .toc-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.toc-list a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .2s}
-.toc-list a:hover{color:var(--accent2)}
+.toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.toc-list a:hover{color:var(--accent)}
 .section{margin-bottom:2.5rem;scroll-margin-top:80px}
 .section-num{font-size:.58rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
-.section-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:#fff;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.05)}
-.section p{font-size:.85rem;color:#9aa5b8;margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:var(--text-primary);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border-subtle)}
+.section p{font-size:.85rem;color:var(--text-secondary);margin-bottom:.8rem}
 .section ul{padding-left:1.4rem;margin-bottom:.8rem}
-.section li{font-size:.85rem;color:#9aa5b8;margin-bottom:.4rem}
+.section li{font-size:.85rem;color:var(--text-secondary);margin-bottom:.4rem}
 .data-table{width:100%;border-collapse:collapse;margin:.9rem 0;font-size:.8rem}
-.data-table th{background:var(--navy3);color:var(--muted);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem;padding:.65rem .9rem;text-align:left}
-.data-table td{padding:.65rem .9rem;border-bottom:1px solid rgba(255,255,255,.04);color:#9aa5b8;vertical-align:top}
+.data-table th{background:var(--bg-tertiary);color:var(--text-muted);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem;padding:.65rem .9rem;text-align:left}
+.data-table td{padding:.65rem .9rem;border-bottom:1px solid var(--border-subtle);color:var(--text-secondary);vertical-align:top}
 .data-table tr:last-child td{border-bottom:none}
 .data-table td:first-child{color:#e2e8f0;white-space:nowrap}
-.highlight-box{background:var(--navy2);border:1px solid rgba(201,168,76,.12);border-radius:6px;padding:1rem 1.2rem;margin:.8rem 0;font-size:.82rem;color:var(--muted)}
-.highlight-box strong{color:var(--accent2)}
+.highlight-box{background:var(--bg-secondary);border:1px solid rgba(201,168,76,.12);border-radius:6px;padding:1rem 1.2rem;margin:.8rem 0;font-size:.82rem;color:var(--text-muted)}
+.highlight-box strong{color:var(--accent)}
 .rights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:.9rem 0}
-.right-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:7px;padding:.9rem 1rem}
+.right-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:7px;padding:.9rem 1rem}
 .right-card .ri{font-size:1.2rem;margin-bottom:.4rem}
-.right-card .rt{font-size:.78rem;color:#fff;font-weight:400;margin-bottom:.25rem}
-.right-card .rd{font-size:.7rem;color:var(--muted)}
-.footer-note{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:var(--muted)}
-.footer-note a{color:var(--accent2);text-decoration:none}
+.right-card .rt{font-size:.78rem;color:var(--text-primary);font-weight:400;margin-bottom:.25rem}
+.right-card .rd{font-size:.7rem;color:var(--text-muted)}
+.footer-note{text-align:center;padding:2rem;border-top:1px solid var(--border-subtle);font-size:.75rem;color:var(--text-muted)}
+.footer-note a{color:var(--accent);text-decoration:none}
 @media(max-width:600px){.hero-title{font-size:2rem}.container{padding:2rem 1rem 4rem}.rights-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -61,7 +94,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <a href="<?= $dash ?>" class="nav-back">← <?= $loggedIn ? 'Back to Dashboard' : 'Back to Home' ?></a>
 </nav>
 
-<div class="hero">
+<div class="hero"><div class="hero-content">
   <div class="hero-eyebrow">Legal</div>
   <h1 class="hero-title">Privacy Policy</h1>
   <p class="hero-sub">We take your privacy seriously. This policy explains exactly what data we collect, why we collect it, and how it is protected.</p>
@@ -69,7 +102,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <span>📅 Effective: January 1, 2025</span>
     <span>🔄 Last updated: March 1, 2025</span>
   </div>
-</div>
+</div></div>
 
 <div class="container">
 
@@ -173,7 +206,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
       <div class="right-card"><div class="ri">📦</div><div class="rt">Portability</div><div class="rd">Receive your data in a machine-readable format</div></div>
       <div class="right-card"><div class="ri">🚫</div><div class="rt">Objection</div><div class="rd">Object to processing based on legitimate interests</div></div>
     </div>
-    <p>To exercise any of these rights, contact us at <a href="mailto:privacy@autonova.com" style="color:var(--accent2)">privacy@autonova.com</a>. We will respond within 30 days.</p>
+    <p>To exercise any of these rights, contact us at <a href="mailto:privacy@autonova.com" style="color:var(--accent)">privacy@autonova.com</a>. We will respond within 30 days.</p>
   </div>
 
   <div class="section" id="p7">
@@ -206,7 +239,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <p>For any privacy-related queries, data requests, or concerns:</p>
     <div class="highlight-box">
       <strong>Data Protection Contact</strong><br>
-      Email: <a href="mailto:privacy@autonova.com" style="color:var(--accent2)">privacy@autonova.com</a><br>
+      Email: <a href="mailto:privacy@autonova.com" style="color:var(--accent)">privacy@autonova.com</a><br>
       Address: Beirut, Lebanon<br>
       Response time: Within 30 business days
     </div>
@@ -221,5 +254,6 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <a href="<?= $dash ?>">Back to <?= $loggedIn ? 'Dashboard' : 'Home' ?></a>
 </div>
 
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

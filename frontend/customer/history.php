@@ -41,36 +41,36 @@ $initials = strtoupper(substr($name, 0, 1));
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4;--success:#2ecc71;--danger:#e74c3c;--blue:#3b82f6;--warn:#f39c12}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh}
-nav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
-.brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
-.brand span{color:var(--accent2)}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh}
+nav{background:var(--bg-secondary);border-bottom:1px solid var(--border-subtle);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
+.brand span{color:var(--accent)}
 .nav-right{display:flex;align-items:center;gap:.8rem}
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .2s}
-.btn-outline{border:1px solid rgba(255,255,255,.1);color:var(--muted);background:transparent}
-.btn-outline:hover{border-color:rgba(201,168,76,.3);color:var(--accent2)}
-.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117}
+.btn-outline{border:1px solid var(--border-medium);color:var(--text-muted);background:transparent}
+.btn-outline:hover{border-color:rgba(201,168,76,.3);color:var(--accent)}
+.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117}
 .btn-gold:hover{opacity:.88}
 .page{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 4rem}
-.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#fff;margin-bottom:.25rem}
-.page-sub{font-size:.75rem;color:var(--muted);margin-bottom:2rem}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text-primary);margin-bottom:.25rem}
+.page-sub{font-size:.75rem;color:var(--text-muted);margin-bottom:2rem}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
-.stat{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:1.2rem 1.4rem}
-.stat-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#fff;line-height:1}
-.stat-val.gold{color:var(--accent2)}
-.stat-lbl{font-size:.6rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.35rem}
+.stat{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.2rem 1.4rem}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text-primary);line-height:1}
+.stat-val.gold{color:var(--accent)}
+.stat-lbl{font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.35rem}
 .filter-bar{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;flex-wrap:wrap}
-.filter-select{background:var(--navy2);border:1px solid rgba(255,255,255,.07);color:#cbd5e1;font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;cursor:pointer}
+.filter-select{background:var(--bg-secondary);border:1px solid var(--border-light);color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;cursor:pointer}
 .filter-select:focus{border-color:rgba(201,168,76,.4)}
-.search-inp{background:var(--navy2);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;width:200px}
+.search-inp{background:var(--bg-secondary);border:1px solid var(--border-light);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;width:200px}
 .search-inp:focus{border-color:rgba(201,168,76,.4)}
 .search-inp::placeholder{color:#3d4657}
-.table-wrap{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.table-container{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden}
 table{width:100%;border-collapse:collapse}
-th{font-size:.58rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
-td{padding:.9rem 1.1rem;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+th{font-size:.58rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+td{padding:.9rem 1.1rem;font-size:.82rem;border-bottom:1px solid var(--border-subtle);vertical-align:top}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:rgba(255,255,255,.015)}
 .badge{display:inline-block;padding:.25rem .65rem;border-radius:20px;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:capitalize}
@@ -82,19 +82,19 @@ tr:hover td{background:rgba(255,255,255,.015)}
 .badge-successful{background:rgba(46,204,113,.1);color:#2ecc71}
 .badge-failed{background:rgba(231,76,60,.1);color:#e74c3c}
 .badge-refunded{background:rgba(155,89,182,.1);color:#bb8fce}
-.svc-name{color:#fff;font-weight:400}
-.svc-date{font-size:.7rem;color:var(--muted);margin-top:.15rem}
-.amount{color:var(--accent2)}
-.empty{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:.85rem}
+.svc-name{color:var(--text-primary);font-weight:400}
+.svc-date{font-size:.7rem;color:var(--text-muted);margin-top:.15rem}
+.amount{color:var(--accent)}
+.empty{text-align:center;padding:4rem 2rem;color:var(--text-muted);font-size:.85rem}
 .bar-chart{display:flex;flex-direction:column;gap:.5rem;margin-top:1.2rem}
 .bar-row{display:flex;align-items:center;gap:.7rem}
-.bar-label{font-size:.72rem;color:var(--muted);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{flex:1;height:7px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .6s ease}
-.bar-count{font-size:.7rem;color:var(--muted);width:20px;text-align:right;flex-shrink:0}
-.section-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.2rem}
-.section-card-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:#fff;margin-bottom:.3rem}
-.section-card-sub{font-size:.68rem;color:var(--muted);margin-bottom:1rem}
+.bar-label{font-size:.72rem;color:var(--text-muted);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:7px;background:var(--border-subtle);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent));border-radius:4px;transition:width .6s ease}
+.bar-count{font-size:.7rem;color:var(--text-muted);width:20px;text-align:right;flex-shrink:0}
+.section-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.2rem}
+.section-card-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary);margin-bottom:.3rem}
+.section-card-sub{font-size:.68rem;color:var(--text-muted);margin-bottom:1rem}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.filter-bar{flex-direction:column;align-items:stretch}.search-inp{width:100%}th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 </style>
@@ -168,10 +168,10 @@ tr:hover td{background:rgba(255,255,255,.015)}
         foreach ($years as $yr) echo "<option value='$yr'>$yr</option>";
       ?>
     </select>
-    <span id="histCount" style="font-size:.72rem;color:var(--muted);margin-left:.3rem"></span>
+    <span id="histCount" style="font-size:.72rem;color:var(--text-muted);margin-left:.3rem"></span>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-container">
     <?php if (empty($bookings)): ?>
       <div class="empty">
         <div style="font-size:2.5rem;margin-bottom:.8rem">🔧</div>
@@ -202,17 +202,17 @@ tr:hover td{background:rgba(255,255,255,.015)}
         <tr data-service="<?= strtolower(htmlspecialchars($b['service_name'])) ?>"
             data-status="<?= $b['status'] ?>"
             data-year="<?= date('Y', strtotime($b['booking_date'])) ?>">
-          <td style="color:var(--muted);font-size:.7rem">#<?= $b['booking_id'] ?></td>
+          <td style="color:var(--text-muted);font-size:.7rem">#<?= $b['booking_id'] ?></td>
           <td>
             <div class="svc-name"><?= htmlspecialchars($b['service_name']) ?></div>
             <div class="svc-date">~<?= (int)$b['duration_min'] ?> min</div>
             <?php if (!empty($b['v_make'])): ?>
-            <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">🚗 <?= htmlspecialchars($b['v_year'].' '.$b['v_make'].' '.$b['v_model'].(!empty($b['v_nickname']) ? ' &quot;'.$b['v_nickname'].'&quot;' : '')) ?></div>
+            <div style="font-size:.62rem;color:var(--text-muted);margin-top:.15rem">🚗 <?= htmlspecialchars($b['v_year'].' '.$b['v_make'].' '.$b['v_model'].(!empty($b['v_nickname']) ? ' &quot;'.$b['v_nickname'].'&quot;' : '')) ?></div>
             <?php endif; ?>
           </td>
           <td>
             <div><?= $bDate ?></div>
-            <div style="font-size:.7rem;color:var(--muted)"><?= $timeStr ?></div>
+            <div style="font-size:.7rem;color:var(--text-muted)"><?= $timeStr ?></div>
           </td>
           <td><span class="badge badge-<?= $b['status'] ?>"><?= str_replace('_', ' ', $b['status']) ?></span></td>
           <td><span class="badge badge-<?= $payStatus ?>"><?= $payStatus ?></span></td>
@@ -253,5 +253,6 @@ function filterHistory() {
 }
 filterHistory();
 </script>
+<script src="../assets/js/theme.js"></script>
 </body>
 </html>

@@ -12,35 +12,68 @@ $dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh;line-height:1.7}
-.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
-.nav-back{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:.4rem}
-.nav-back:hover{color:var(--accent2)}
-.hero{background:linear-gradient(135deg,#0d1117 0%,#131c2e 50%,#0d1117 100%);border-bottom:1px solid rgba(255,255,255,.04);padding:4rem 2rem 3rem;text-align:center}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh;line-height:1.7}
+.topnav{background:var(--bg-elevated);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
+.nav-back{font-size:.75rem;color:var(--text-muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:.4rem}
+.nav-back:hover{color:var(--accent)}
+
+        .hero {
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5rem 2rem;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .hero::before {
+            background: 
+                radial-gradient(ellipse 70% 60% at 50% 0%, #131d30 0%, transparent 75%),
+                radial-gradient(ellipse 50% 70% at 80% 50%, #0e1824 0%, transparent 60%),
+                var(--bg-primary);
+        }
+        [data-theme="light"] .hero::before {
+            background: 
+                
+                
+                var(--bg-primary);
+        }
+        .hero-content { position: relative; z-index: 1; }
+    
 .hero-eyebrow{font-size:.62rem;color:var(--accent);letter-spacing:.35em;text-transform:uppercase;margin-bottom:1rem}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:#fff;letter-spacing:.03em;margin-bottom:.8rem}
-.hero-sub{font-size:.83rem;color:var(--muted);max-width:480px;margin:0 auto}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--text-primary);letter-spacing:.03em;margin-bottom:.8rem}
+.hero-sub{font-size:.83rem;color:var(--text-muted);max-width:480px;margin:0 auto}
 .hero-meta{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
-.hero-meta span{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.hero-meta span{font-size:.7rem;color:var(--text-muted);display:flex;align-items:center;gap:.35rem}
 .container{max-width:780px;margin:0 auto;padding:3rem 1.5rem 5rem}
-.toc{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-left:3px solid var(--accent);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:2.5rem}
+.toc{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-left:3px solid var(--accent);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:2.5rem}
 .toc-title{font-size:.62rem;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.9rem}
 .toc-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.toc-list a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:.5rem}
-.toc-list a:hover{color:var(--accent2)}
+.toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:.5rem}
+.toc-list a:hover{color:var(--accent)}
 .section{margin-bottom:2.5rem;scroll-margin-top:80px}
 .section-num{font-size:.58rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
-.section-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:#fff;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.05)}
-.section p{font-size:.85rem;color:#9aa5b8;margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:var(--text-primary);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border-subtle)}
+.section p{font-size:.85rem;color:var(--text-secondary);margin-bottom:.8rem}
 .section ul,.section ol{padding-left:1.4rem;margin-bottom:.8rem}
-.section li{font-size:.85rem;color:#9aa5b8;margin-bottom:.4rem}
-.highlight-box{background:var(--navy2);border:1px solid rgba(201,168,76,.12);border-radius:6px;padding:1rem 1.2rem;margin:.8rem 0;font-size:.82rem;color:var(--muted)}
-.highlight-box strong{color:var(--accent2)}
-.footer-note{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:var(--muted)}
-.footer-note a{color:var(--accent2);text-decoration:none}
+.section li{font-size:.85rem;color:var(--text-secondary);margin-bottom:.4rem}
+.highlight-box{background:var(--bg-secondary);border:1px solid rgba(201,168,76,.12);border-radius:6px;padding:1rem 1.2rem;margin:.8rem 0;font-size:.82rem;color:var(--text-muted)}
+.highlight-box strong{color:var(--accent)}
+.footer-note{text-align:center;padding:2rem;border-top:1px solid var(--border-subtle);font-size:.75rem;color:var(--text-muted)}
+.footer-note a{color:var(--accent);text-decoration:none}
 @media(max-width:600px){.hero-title{font-size:2rem}.container{padding:2rem 1rem 4rem}}
 </style>
 </head>
@@ -51,7 +84,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <a href="<?= $dash ?>" class="nav-back">← <?= $loggedIn ? 'Back to Dashboard' : 'Back to Home' ?></a>
 </nav>
 
-<div class="hero">
+<div class="hero"><div class="hero-content">
   <div class="hero-eyebrow">Legal</div>
   <h1 class="hero-title">Terms of Service</h1>
   <p class="hero-sub">Please read these terms carefully before using Autonova's vehicle repair booking platform.</p>
@@ -60,7 +93,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <span>🔄 Last updated: March 1, 2025</span>
     <span>📍 Jurisdiction: Lebanon</span>
   </div>
-</div>
+</div></div>
 
 <div class="container">
 
@@ -188,7 +221,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <div class="section" id="s9">
     <div class="section-num">Section 09</div>
     <div class="section-title">Privacy</div>
-    <p>Your use of Autonova is also governed by our <a href="privacy.php" style="color:var(--accent2)">Privacy Policy</a>, which is incorporated into these Terms of Service by reference. By using our platform, you consent to our collection and use of data as described in the Privacy Policy.</p>
+    <p>Your use of Autonova is also governed by our <a href="privacy.php" style="color:var(--accent)">Privacy Policy</a>, which is incorporated into these Terms of Service by reference. By using our platform, you consent to our collection and use of data as described in the Privacy Policy.</p>
   </div>
 
   <div class="section" id="s10">
@@ -211,7 +244,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <p>If you have any questions about these Terms of Service, please contact us:</p>
     <div class="highlight-box">
       <strong>Autonova Legal</strong><br>
-      Email: <a href="mailto:legal@autonova.com" style="color:var(--accent2)">legal@autonova.com</a><br>
+      Email: <a href="mailto:legal@autonova.com" style="color:var(--accent)">legal@autonova.com</a><br>
       Address: Beirut, Lebanon<br>
       Operating hours: Monday–Saturday, 8:00 AM – 6:00 PM
     </div>
@@ -226,5 +259,6 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <a href="<?= $dash ?>">Back to <?= $loggedIn ? 'Dashboard' : 'Home' ?></a>
 </div>
 
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

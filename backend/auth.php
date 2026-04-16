@@ -18,6 +18,7 @@ switch ($action) {
     case 'update_profile': handleUpdateProfile();   break;
     case 'upload_avatar':   handleUploadAvatar();    break;
     case 'delete_avatar':   handleDeleteAvatar();    break;
+    case 'change_password':  handleChangePassword();   break;
     default:               jsonResponse(false, 'Invalid action.');
 }
 
@@ -273,4 +274,41 @@ function handleDeleteAvatar() {
     $db->prepare('UPDATE users SET profile_picture = NULL WHERE user_id = ?')->execute([$userId]);
     unset($_SESSION['profile_picture']);
     jsonResponse(true, 'Profile picture removed.');
+}
+
+// ============================================================
+//  CHANGE PASSWORD (secure update via current password)
+// ============================================================
+function handleChangePassword() {
+    if (!isLoggedIn()) jsonResponse(false, 'Not logged in.');
+    $db          = getDB();
+    $userId      = (int)$_SESSION['user_id'];
+    $currentPass = $_POST['current_password'] ?? '';
+    $newPass     = $_POST['new_password']     ?? '';
+    $confirmPass = $_POST['confirm_password'] ?? '';
+
+    if (empty($currentPass) || empty($newPass)) {
+        jsonResponse(false, 'Please fill in all fields.');
+    }
+    if ($newPass !== $confirmPass) {
+        jsonResponse(false, 'New passwords do not match.');
+    }
+    if (strlen($newPass) < 8) {
+        jsonResponse(false, 'Password must be at least 8 characters.');
+    }
+
+    $stmt = $db->prepare('SELECT password_hash FROM users WHERE user_id = ? LIMIT 1');
+    $stmt->execute([$userId]);
+    $user = $stmt->fetch();
+
+    if (!$user || !password_verify($currentPass, $user['password_hash'])) {
+        logAuth($db, $userId, 'PASSWORD_CHANGE_FAILED', 'Invalid current password attempt');
+        jsonResponse(false, 'Incorrect current password.');
+    }
+
+    $hashed = password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 12]);
+    $db->prepare('UPDATE users SET password_hash = ? WHERE user_id = ?')->execute([$hashed, $userId]);
+    
+    logAuth($db, $userId, 'PASSWORD_CHANGED', "Secure password update for user #{$userId}");
+    jsonResponse(true, 'Password updated successfully.');
 }

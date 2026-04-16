@@ -50,7 +50,7 @@ if (isLoggedIn()) {
             justify-content: center;
             align-items: center;
             padding: 3rem;
-            background: #ffffff;
+            background: var(--bg-primary);
         }
 
         .auth-brand-large {
@@ -90,9 +90,9 @@ if (isLoggedIn()) {
             gap: 1rem;
             margin-bottom: 2rem;
             padding: 1rem;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--border-subtle);
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-medium);
         }
 
         .auth-feature-icon {
@@ -133,13 +133,13 @@ if (isLoggedIn()) {
             font-family: 'Cormorant Garamond', serif;
             font-size: 2.25rem;
             font-weight: 400;
-            color: #0f172a;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
 
         .auth-subtitle {
             font-size: 1rem;
-            color: #64748b;
+            color: var(--text-secondary);
         }
 
         .form-group {
@@ -150,7 +150,7 @@ if (isLoggedIn()) {
             display: block;
             font-size: 0.875rem;
             font-weight: 500;
-            color: #374151;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
 
@@ -158,10 +158,10 @@ if (isLoggedIn()) {
             width: 100%;
             padding: 0.875rem 1rem;
             font-size: 1rem;
-            border: 1.5px solid #e5e7eb;
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
-            background: #ffffff;
-            color: #1f2937;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             transition: all 0.2s;
         }
 
@@ -172,7 +172,7 @@ if (isLoggedIn()) {
         }
 
         .form-input::placeholder {
-            color: #9ca3af;
+            color: var(--text-muted);
         }
 
         .input-wrap {
@@ -187,13 +187,13 @@ if (isLoggedIn()) {
             background: none;
             border: none;
             cursor: pointer;
-            color: #9ca3af;
+            color: var(--text-muted);
             padding: 0.25rem;
             transition: color 0.2s;
         }
 
         .eye-btn:hover {
-            color: #4b5563;
+            color: var(--text-secondary);
         }
 
         .form-options {
@@ -208,7 +208,7 @@ if (isLoggedIn()) {
             align-items: center;
             gap: 0.5rem;
             font-size: 0.875rem;
-            color: #4b5563;
+            color: var(--text-secondary);
             cursor: pointer;
         }
 
@@ -236,7 +236,7 @@ if (isLoggedIn()) {
             font-size: 1rem;
             font-weight: 500;
             color: white;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             border: none;
             border-radius: 10px;
             cursor: pointer;
@@ -275,7 +275,7 @@ if (isLoggedIn()) {
             display: flex;
             align-items: center;
             margin: 1.5rem 0;
-            color: #9ca3af;
+            color: var(--text-muted);
             font-size: 0.875rem;
         }
 
@@ -284,7 +284,7 @@ if (isLoggedIn()) {
             content: '';
             flex: 1;
             height: 1px;
-            background: #e5e7eb;
+            background: var(--border-subtle);
         }
 
         .divider span {
@@ -295,11 +295,11 @@ if (isLoggedIn()) {
             text-align: center;
             margin-top: 1.5rem;
             padding-top: 1.5rem;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid var(--border-subtle);
         }
 
         .auth-footer p {
-            color: #6b7280;
+            color: var(--text-muted);
             font-size: 0.95rem;
         }
 
@@ -521,5 +521,6 @@ function hideAlerts() {
     document.getElementById('alertSuccess').style.display = 'none';
 }
 </script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

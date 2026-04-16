@@ -47,31 +47,31 @@ $bookTime = date('g:i A', strtotime($data['booking_time']));
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--navy4:#252d3f;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4;--success:#2ecc71;--danger:#e74c3c}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh}
-.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh}
+.topnav{background:var(--bg-secondary);border-bottom:1px solid var(--border-subtle);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
 .nav-right{display:flex;align-items:center;gap:1rem}
-.nav-user{font-size:.75rem;color:var(--muted)}
-.nav-back{font-size:.73rem;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .2s}
-.nav-back:hover{color:var(--accent2)}
+.nav-user{font-size:.75rem;color:var(--text-muted)}
+.nav-back{font-size:.73rem;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .2s}
+.nav-back:hover{color:var(--accent)}
 .sec-bar{background:linear-gradient(90deg,rgba(46,204,113,.06),rgba(46,204,113,.03));border-bottom:1px solid rgba(46,204,113,.1);padding:.55rem 1.8rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
 .sec-item{display:flex;align-items:center;gap:.4rem;font-size:.65rem;color:rgba(46,204,113,.8);letter-spacing:.06em}
 .page{max-width:980px;margin:0 auto;padding:2.5rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 400px;gap:2rem;align-items:start}
 .form-panel{display:flex;flex-direction:column;gap:1.2rem}
-.panel{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
-.panel-head{padding:.9rem 1.3rem;background:var(--navy3);border-bottom:1px solid rgba(255,255,255,.05)}
-.panel-head h2{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:#fff}
-.panel-head p{font-size:.68rem;color:var(--muted);margin-top:.12rem}
+.panel{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden}
+.panel-head{padding:.9rem 1.3rem;background:var(--bg-tertiary);border-bottom:1px solid var(--border-subtle)}
+.panel-head h2{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary)}
+.panel-head p{font-size:.68rem;color:var(--text-muted);margin-top:.12rem}
 .panel-body{padding:1.4rem}
 .method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.4rem}
-.method-card{background:var(--navy3);border:2px solid rgba(255,255,255,.06);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.method-card{background:var(--bg-tertiary);border:2px solid var(--border-subtle);border-radius:8px;padding:1rem 1.1rem;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
 .method-card:hover{border-color:rgba(201,168,76,.3)}
 .method-card.active{border-color:var(--accent);background:rgba(201,168,76,.06)}
 .method-card .mc-icon{font-size:1.6rem}
-.method-card .mc-label{font-size:.73rem;color:#fff;font-weight:400}
-.method-card .mc-sub{font-size:.62rem;color:var(--muted)}
+.method-card .mc-label{font-size:.73rem;color:var(--text-primary);font-weight:400}
+.method-card .mc-sub{font-size:.62rem;color:var(--text-muted)}
 .card-form{display:none;flex-direction:column;gap:.9rem;animation:fadeIn .25s ease}
 .card-form.show{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -79,19 +79,19 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
 .cash-notice.show{display:block}
 .form-row{display:flex;flex-direction:column;gap:.35rem}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.lbl{font-size:.6rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
-.inp{background:var(--navy3);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'DM Sans',sans-serif;font-size:.87rem;padding:.72rem .95rem;border-radius:5px;outline:none;transition:border-color .2s;width:100%}
+.lbl{font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase}
+.inp{background:var(--bg-tertiary);border:1px solid var(--border-light);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.87rem;padding:.72rem .95rem;border-radius:5px;outline:none;transition:border-color .2s;width:100%}
 .inp:focus{border-color:rgba(201,168,76,.45)}
 .inp::placeholder{color:#3d4657}
-.card-preview{background:linear-gradient(135deg,#1a2540,#252d3f);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;position:relative;min-height:100px;overflow:hidden}
+.card-preview{background:linear-gradient(135deg,#1a2540,#252d3f);border:1px solid var(--border-light);border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;position:relative;min-height:100px;overflow:hidden}
 .card-preview::before{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.08)}
 .cp-chip{font-size:.9rem;margin-bottom:.6rem}
-.cp-num{font-size:1.05rem;color:#fff;letter-spacing:.25em;font-family:'Cormorant Garamond',serif;font-weight:300;margin-bottom:.5rem;min-height:1.4rem}
+.cp-num{font-size:1.05rem;color:var(--text-primary);letter-spacing:.25em;font-family:'Cormorant Garamond',serif;font-weight:300;margin-bottom:.5rem;min-height:1.4rem}
 .cp-row{display:flex;justify-content:space-between;align-items:flex-end}
-.cp-name{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;min-height:1rem}
-.cp-exp{font-size:.68rem;color:var(--muted);text-align:right}
+.cp-name{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;min-height:1rem}
+.cp-exp{font-size:.68rem;color:var(--text-muted);text-align:right}
 .cp-exp span{display:block;font-size:.55rem;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.1rem}
-.btn-pay{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:1rem;border:none;border-radius:6px;cursor:pointer;transition:all .22s;margin-top:.3rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-pay{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:1rem;border:none;border-radius:6px;cursor:pointer;transition:all .22s;margin-top:.3rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
 .btn-pay:hover:not(:disabled){opacity:.88;transform:translateY(-1px)}
 .btn-pay:disabled{opacity:.5;cursor:not-allowed}
 .spinner{width:14px;height:14px;border:2px solid rgba(13,17,23,.3);border-top-color:#0d1117;border-radius:50%;animation:spin .7s linear infinite}
@@ -99,23 +99,23 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
 .alert{padding:.75rem 1rem;border-radius:6px;font-size:.8rem;margin-bottom:1rem;display:none}
 .alert-err{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080}
 .summary-panel{position:sticky;top:70px}
-.order-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
-.oc-head{padding:1rem 1.3rem;background:var(--navy3);border-bottom:1px solid rgba(255,255,255,.05)}
-.oc-head h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;color:#fff}
+.order-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden}
+.oc-head{padding:1rem 1.3rem;background:var(--bg-tertiary);border-bottom:1px solid var(--border-subtle)}
+.oc-head h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;color:var(--text-primary)}
 .oc-body{padding:1.3rem}
-.oc-service{display:flex;align-items:center;gap:.9rem;padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.oc-service{display:flex;align-items:center;gap:.9rem;padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border-subtle)}
 .oc-icon{width:44px;height:44px;border-radius:9px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
-.oc-sname{font-size:.88rem;color:#fff;font-weight:400;margin-bottom:.2rem}
-.oc-dur{font-size:.68rem;color:var(--muted)}
-.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.8rem}
+.oc-sname{font-size:.88rem;color:var(--text-primary);font-weight:400;margin-bottom:.2rem}
+.oc-dur{font-size:.68rem;color:var(--text-muted)}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border-subtle);font-size:.8rem}
 .detail-row:last-child{border-bottom:none}
-.dr-key{color:var(--muted);display:flex;align-items:center;gap:.4rem}
-.dr-val{color:#fff}
-.total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 .3rem;margin-top:.5rem;border-top:1px solid rgba(255,255,255,.07)}
-.total-label{font-size:.62rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
-.total-amount{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--accent2)}
+.dr-key{color:var(--text-muted);display:flex;align-items:center;gap:.4rem}
+.dr-val{color:var(--text-primary)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 .3rem;margin-top:.5rem;border-top:1px solid var(--border-light)}
+.total-label{font-size:.62rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase}
+.total-amount{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--accent)}
 .booking-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(241,196,15,.08);border:1px solid rgba(241,196,15,.2);color:#f1c40f;font-size:.62rem;padding:.3rem .65rem;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;margin-top:.9rem}
-.refund-note{margin-top:1rem;padding:.8rem;background:var(--navy3);border-radius:6px;font-size:.7rem;color:var(--muted);line-height:1.6}
+.refund-note{margin-top:1rem;padding:.8rem;background:var(--bg-tertiary);border-radius:6px;font-size:.7rem;color:var(--text-muted);line-height:1.6}
 @media(max-width:750px){.page{grid-template-columns:1fr}.summary-panel{position:static}.method-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -141,18 +141,18 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <div class="form-panel">
 
     <div style="display:flex;align-items:center;gap:.5rem;padding:.6rem 0">
-      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--muted)">
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--text-muted)">
         <span style="width:20px;height:20px;border-radius:50%;background:var(--accent);color:#0d1117;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:600">✓</span>
         Service Selected
       </div>
       <div style="flex:1;height:1px;background:rgba(201,168,76,.3)"></div>
-      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--muted)">
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--text-muted)">
         <span style="width:20px;height:20px;border-radius:50%;background:var(--accent);color:#0d1117;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:600">✓</span>
         Booking Created
       </div>
       <div style="flex:1;height:1px;background:rgba(201,168,76,.3)"></div>
-      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--accent2);font-weight:500">
-        <span style="width:20px;height:20px;border-radius:50%;border:2px solid var(--accent);color:var(--accent2);display:inline-flex;align-items:center;justify-content:center;font-size:.62rem">3</span>
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--accent);font-weight:500">
+        <span style="width:20px;height:20px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:.62rem">3</span>
         Payment
       </div>
     </div>
@@ -243,10 +243,10 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
       Pay $<?= $amount ?> Now
     </button>
 
-    <p style="font-size:.68rem;color:var(--muted);text-align:center;line-height:1.6">
+    <p style="font-size:.68rem;color:var(--text-muted);text-align:center;line-height:1.6">
       By confirming payment you agree to Autonova's
-      <a href="../terms.php" style="color:var(--accent2)">Terms of Service</a>
-      and <a href="../privacy.php" style="color:var(--accent2)">Privacy Policy</a>.
+      <a href="../terms.php" style="color:var(--accent)">Terms of Service</a>
+      and <a href="../privacy.php" style="color:var(--accent)">Privacy Policy</a>.
     </p>
 
   </div>
@@ -278,12 +278,12 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
         </div>
         <div class="detail-row">
           <span class="dr-key"># Booking ID</span>
-          <span class="dr-val" style="color:var(--muted)">#<?= $booking_id ?></span>
+          <span class="dr-val" style="color:var(--text-muted)">#<?= $booking_id ?></span>
         </div>
         <?php if (!empty($data['notes'])): ?>
         <div class="detail-row">
           <span class="dr-key">📝 Notes</span>
-          <span class="dr-val" style="font-size:.74rem;color:var(--muted);max-width:160px;text-align:right"><?= htmlspecialchars($data['notes']) ?></span>
+          <span class="dr-val" style="font-size:.74rem;color:var(--text-muted);max-width:160px;text-align:right"><?= htmlspecialchars($data['notes']) ?></span>
         </div>
         <?php endif; ?>
 
@@ -444,5 +444,6 @@ async function submitPayment() {
   }
 }
 </script>
+<script src="../assets/js/theme.js"></script>
 </body>
 </html>

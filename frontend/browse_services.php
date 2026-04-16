@@ -41,42 +41,62 @@ function serviceIcon(string $name): string {
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
     <style>
-        :root {
-            --navy:    #0d1117; --navy2:   #161b27; --navy3:   #1e2536; --navy4: #252d3f;
-            --accent:  #c9a84c; --accent2: #e8c97a; --muted:   #8892a4;
-        }
+        
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--navy); font-family: 'DM Sans', sans-serif; color: #cbd5e1; min-height: 100vh; }
+        body { background: var(--bg-primary); font-family: 'DM Sans', sans-serif; color: var(--text-secondary); min-height: 100vh; }
 
         .navbar {
-            background: var(--navy2); border-bottom: 1px solid rgba(255,255,255,.05);
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle);
             padding: 1rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
             position: sticky; top: 0; z-index: 100;
         }
         .nav-brand {
             font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
-            font-weight: 300; color: #fff; letter-spacing: .12em; text-decoration: none;
+            font-weight: 300; color: var(--text-primary); letter-spacing: .12em; text-decoration: none;
         }
         .nav-brand span { color: var(--accent); }
         .nav-links { display: flex; align-items: center; gap: 1rem; }
         .nav-link {
-            font-size: .75rem; color: var(--muted); text-decoration: none;
+            font-size: .75rem; color: var(--text-muted); text-decoration: none;
             letter-spacing: .1em; text-transform: uppercase; transition: color .2s;
         }
-        .nav-link:hover { color: var(--accent2); }
+        .nav-link:hover { color: var(--accent); }
         .btn-cta {
             font-size: .72rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
             padding: .5rem 1.1rem; border-radius: 4px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: var(--navy); text-decoration: none; transition: opacity .2s;
+            background: linear-gradient(135deg, var(--accent), var(--accent));
+            color: var(--bg-primary); text-decoration: none; transition: opacity .2s;
         }
         .btn-cta:hover { opacity: .88; }
 
-        .hero-strip {
-            background: linear-gradient(135deg, #131c2e, #1a2540);
-            border-bottom: 1px solid rgba(201,168,76,.1);
-            padding: 4.5rem 2.5rem 3.5rem; position: relative; overflow: hidden;
+        
+        .hero-strip, .hero {
+            position: relative;
+            padding: 5rem 2.5rem 4rem;
+            overflow: hidden;
+            background: var(--bg-primary);
         }
+        .hero-strip::before, .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .hero-strip::before, [data-theme="dark"] .hero::before {
+            background: 
+                radial-gradient(ellipse 70% 60% at 50% 0%, #131d30 0%, transparent 75%),
+                radial-gradient(ellipse 50% 70% at 80% 50%, #0e1824 0%, transparent 60%),
+                var(--bg-primary);
+        }
+        [data-theme="light"] .hero-strip::before, [data-theme="light"] .hero::before {
+            background: 
+                radial-gradient(ellipse 70% 60% at 50% 0%, #f1f5f9 0%, transparent 75%),
+                radial-gradient(ellipse 50% 70% at 80% 50%, #f8fafc 0%, transparent 60%),
+                var(--bg-primary);
+        }
+        .hero-strip > div, .hero > div { position: relative; z-index: 1; }
+    
         .hero-strip::before {
             content: ''; position: absolute; top: 50%; left: 50%;
             transform: translate(-50%,-50%); width: 600px; height: 300px;
@@ -90,10 +110,10 @@ function serviceIcon(string $name): string {
         .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
         .hero-title {
             font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.5rem);
-            font-weight: 300; color: #fff; position: relative; z-index: 1; margin-bottom: .7rem;
+            font-weight: 300; color: var(--text-primary); position: relative; z-index: 1; margin-bottom: .7rem;
         }
-        .hero-title em { font-style: italic; color: var(--accent2); }
-        .hero-sub { font-size: .85rem; color: var(--muted); max-width: 480px; line-height: 1.8; position: relative; z-index: 1; }
+        .hero-title em { font-style: italic; color: var(--accent); }
+        .hero-sub { font-size: .85rem; color: var(--text-muted); max-width: 480px; line-height: 1.8; position: relative; z-index: 1; }
 
         .page-wrap { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 5rem; }
 
@@ -101,10 +121,13 @@ function serviceIcon(string $name): string {
             display: flex; align-items: center; justify-content: space-between;
             flex-wrap: wrap; gap: 1rem; margin-bottom: 2.2rem;
         }
-        .filter-count { font-size: .78rem; color: var(--muted); }
+        .filter-count { font-size: .78rem; color: var(--text-muted); }
         .search-input {
-            background: var(--navy2); border: 1px solid rgba(255,255,255,.07);
-            color: #fff; font-family: 'DM Sans', sans-serif; font-size: .83rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+            background: var(--bg-secondary); border: 1px solid var(--border-light);
+            color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: .83rem;
             padding: .6rem 1rem; border-radius: 5px; outline: none;
             width: 220px; transition: border-color .2s;
         }
@@ -112,20 +135,24 @@ function serviceIcon(string $name): string {
         .search-input::placeholder { color: #3d4657; }
 
         .sort-select {
-            background: var(--navy2); border: 1px solid rgba(255,255,255,.07);
-            color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: .78rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+            background: var(--bg-secondary); border: 1px solid var(--border-light);
+            color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: .78rem;
             padding: .6rem .9rem; border-radius: 5px; outline: none; cursor: pointer;
             transition: border-color .2s;
         }
         .sort-select:focus { border-color: rgba(201,168,76,.4); }
-        .sort-select option { background: var(--navy2); }
+        .sort-select option { background: var(--bg-secondary); }
 
         .services-grid {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem;
         }
 
         .service-card {
-            background: var(--navy2); border: 1px solid rgba(255,255,255,.05);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+            background: var(--bg-secondary); border: 1px solid var(--border-subtle);
             border-radius: 10px; padding: 1.8rem; position: relative; overflow: hidden;
             display: flex; flex-direction: column;
             transition: transform .25s, border-color .25s, box-shadow .25s;
@@ -135,6 +162,7 @@ function serviceIcon(string $name): string {
             box-shadow: 0 18px 50px rgba(0,0,0,.3);
         }
         .service-card::before {
+    background: var(--accent);
             content: ''; position: absolute; top: 0; left: 0;
             width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity .25s;
         }
@@ -147,38 +175,38 @@ function serviceIcon(string $name): string {
         }
         .card-name {
             font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
-            font-weight: 300; color: #fff; margin-bottom: .55rem; line-height: 1.2;
+            font-weight: 300; color: var(--text-primary); margin-bottom: .55rem; line-height: 1.2;
         }
         .card-desc {
-            font-size: .78rem; color: var(--muted); line-height: 1.75;
+            font-size: .78rem; color: var(--text-muted); line-height: 1.75;
             margin-bottom: 1.3rem; flex: 1;
         }
         .card-meta {
             display: flex; align-items: flex-end; justify-content: space-between;
-            padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.05);
+            padding-top: 1rem; border-top: 1px solid var(--border-subtle);
         }
         .card-price {
             font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
-            font-weight: 300; color: var(--accent2); line-height: 1;
+            font-weight: 300; color: var(--accent); line-height: 1;
         }
-        .card-duration { font-size: .65rem; color: var(--muted); letter-spacing: .1em; margin-top: .25rem; }
+        .card-duration { font-size: .65rem; color: var(--text-muted); letter-spacing: .1em; margin-top: .25rem; }
         .card-btn {
             font-size: .68rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
             padding: .55rem 1.1rem; border-radius: 4px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: var(--navy); text-decoration: none; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--accent), var(--accent));
+            color: var(--bg-primary); text-decoration: none; border: none; cursor: pointer;
             transition: opacity .2s, transform .15s; white-space: nowrap;
         }
         .card-btn:hover { opacity: .88; transform: translateY(-1px); }
         .card-btn-outline {
             font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
             padding: .55rem 1.1rem; border-radius: 4px;
-            border: 1px solid rgba(201,168,76,.3); color: var(--accent2);
+            border: 1px solid rgba(201,168,76,.3); color: var(--accent);
             text-decoration: none; transition: all .2s; background: transparent;
         }
         .card-btn-outline:hover { background: rgba(201,168,76,.07); border-color: var(--accent); }
 
-        .empty-state { text-align: center; padding: 5rem 2rem; color: var(--muted); }
+        .empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
         .empty-icon  { font-size: 2.5rem; margin-bottom: .8rem; opacity: .4; }
 
         .cta-banner {
@@ -193,23 +221,26 @@ function serviceIcon(string $name): string {
             width: 200px; height: 200px; border-radius: 50%;
             background: radial-gradient(circle, rgba(201,168,76,.05), transparent 70%);
         }
-        .cta-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: #fff; }
-        .cta-sub   { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+        .cta-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--text-primary); }
+        .cta-sub   { font-size: .78rem; color: var(--text-muted); margin-top: .3rem; }
 
         footer {
-            background: var(--navy2); border-top: 1px solid rgba(255,255,255,.05);
+            background: var(--bg-secondary); border-top: 1px solid var(--border-subtle);
             padding: 1.5rem 2.5rem; display: flex;
             justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
         }
-        .footer-copy { font-size: .7rem; color: var(--muted); }
-        .footer-links a { font-size: .7rem; color: var(--muted); text-decoration: none; margin-left: 1.5rem; transition: color .2s; }
-        .footer-links a:hover { color: var(--accent2); }
+        .footer-copy { font-size: .7rem; color: var(--text-muted); }
+        .footer-links a { font-size: .7rem; color: var(--text-muted); text-decoration: none; margin-left: 1.5rem; transition: color .2s; }
+        .footer-links a:hover { color: var(--accent); }
 
         .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 1000px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 600px)  { .services-grid { grid-template-columns: 1fr; } .filter-bar { flex-direction: column; align-items: stretch; } .search-input { width: 100%; } }
+        @media (max-width: 600px)  { .services-grid { grid-template-columns: 1fr; } .filter-bar { flex-direction: column; align-items: stretch; } .search-input {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-sm); width: 100%; } }
     </style>
 </head>
 <body>
@@ -218,7 +249,7 @@ function serviceIcon(string $name): string {
     <a href="../index.php" class="nav-brand">AUTO<span>NOVA</span></a>
     <div class="nav-links">
         <a href="../index.php" class="nav-link">Home</a>
-        <a href="browse_services.php" class="nav-link" style="color:var(--accent2);">Services</a>
+        <a href="browse_services.php" class="nav-link" style="color:var(--accent);">Services</a>
         <?php if ($loggedIn): ?>
             <a href="<?= isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php' ?>" class="btn-cta">Dashboard</a>
         <?php else: ?>
@@ -372,5 +403,6 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

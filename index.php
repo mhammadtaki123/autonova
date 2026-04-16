@@ -26,24 +26,45 @@ if ($loggedIn) {
     <link rel="stylesheet" href="frontend/assets/css/style.css">
     <style>
         /* Page-specific styles */
+        
         .hero {
+            position: relative;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 160px 10% 0;
             overflow: hidden;
-            padding: 8rem 3rem 3rem;
         }
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 5;
+        }
+
 
         .hero-bg {
             position: absolute;
             inset: 0;
             z-index: 0;
+            background: var(--bg-primary);
+            transition: background var(--transition-slow);
+        }
+        [data-theme="dark"] .hero-bg {
             background:
                 radial-gradient(ellipse 70% 60% at 15% 50%, #131d30 0%, transparent 65%),
                 radial-gradient(ellipse 50% 70% at 85% 20%, #0e1824 0%, transparent 60%),
-                radial-gradient(ellipse 40% 50% at 60% 80%, #16212f 0%, transparent 55%);
+                radial-gradient(ellipse 40% 50% at 60% 80%, #16212f 0%, transparent 55%),
+                var(--bg-primary);
+            animation: meshShift 12s ease-in-out infinite alternate;
+        }
+        [data-theme="light"] .hero-bg {
+            background:
+                radial-gradient(ellipse 70% 60% at 15% 50%, #f1f5f9 0%, transparent 65%),
+                radial-gradient(ellipse 50% 70% at 85% 20%, #f8fafc 0%, transparent 60%),
+                radial-gradient(ellipse 40% 50% at 60% 80%, #e2e8f0 0%, transparent 55%),
+                var(--bg-primary);
             animation: meshShift 12s ease-in-out infinite alternate;
         }
 
@@ -115,11 +136,10 @@ if ($loggedIn) {
             position: relative;
             z-index: 3;
             max-width: 700px;
-            flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 2rem 0 3rem 2rem;
+            padding: 2rem 0 2rem 2.5rem;
         }
 
         .hero-eyebrow {
@@ -145,7 +165,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: clamp(3.5rem, 8vw, 6.5rem);
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             line-height: 1.04;
             letter-spacing: 0.02em;
             margin-bottom: 1.6rem;
@@ -189,7 +209,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: 2rem;
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
         }
 
         .hero-stat-label {
@@ -232,7 +252,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: clamp(2rem, 4vw, 3rem);
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             line-height: 1.15;
             letter-spacing: 0.02em;
         }
@@ -244,9 +264,9 @@ if ($loggedIn) {
 
         /* How It Works Section */
         #how {
-            background: var(--navy-800);
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .how-grid {
@@ -276,8 +296,8 @@ if ($loggedIn) {
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: var(--navy-700);
-            border: 1px solid rgba(201, 168, 76, 0.2);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-accent);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -293,7 +313,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: 1.1rem;
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
 
@@ -313,8 +333,8 @@ if ($loggedIn) {
 
         /* Why Section */
         #why {
-            background: var(--navy-800);
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
         }
 
         .why-layout {
@@ -335,8 +355,8 @@ if ($loggedIn) {
             left: 0;
             top: 0;
             width: 75%;
-            background: var(--navy-700);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 2rem;
         }
@@ -346,7 +366,7 @@ if ($loggedIn) {
             right: 0;
             bottom: 0;
             width: 60%;
-            background: var(--navy-600);
+            background: var(--bg-card);
             border: 1px solid rgba(201, 168, 76, 0.12);
             border-radius: 10px;
             padding: 1.5rem;
@@ -356,7 +376,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: 3.5rem;
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             line-height: 1;
         }
 
@@ -394,7 +414,7 @@ if ($loggedIn) {
 
         .why-point-title {
             font-size: 0.88rem;
-            color: #fff;
+            color: var(--text-primary);
             font-weight: 400;
             margin-bottom: 0.2rem;
         }
@@ -414,8 +434,8 @@ if ($loggedIn) {
         }
 
         .testimonial-card {
-            background: var(--navy-800);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 1.8rem;
             position: relative;
@@ -457,8 +477,8 @@ if ($loggedIn) {
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
-            border: 1px solid rgba(201, 168, 76, 0.2);
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-card));
+            border: 1px solid var(--border-accent);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -469,7 +489,7 @@ if ($loggedIn) {
 
         .testimonial-name {
             font-size: 0.8rem;
-            color: #fff;
+            color: var(--text-primary);
             font-weight: 400;
         }
 
@@ -480,12 +500,18 @@ if ($loggedIn) {
 
         /* CTA Section */
         .cta-section {
-            background: linear-gradient(135deg, #131c2e 0%, #1a2540 50%, #111827 100%);
-            border-top: 1px solid rgba(201, 168, 76, 0.1);
-            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
             text-align: center;
             position: relative;
             overflow: hidden;
+            transition: background var(--transition-slow);
+        }
+        [data-theme="dark"] .cta-section {
+            background: linear-gradient(135deg, #131c2e 0%, #1a2540 50%, #111827 100%);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
         }
 
         .cta-section::before {
@@ -504,7 +530,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: clamp(2.2rem, 5vw, 3.5rem);
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             line-height: 1.1;
             position: relative;
             z-index: 1;
@@ -531,7 +557,7 @@ if ($loggedIn) {
 
         /* Footer */
         footer {
-            background: var(--navy-800);
+            background: var(--bg-secondary);
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             padding: 3.5rem 3rem 2rem;
         }
@@ -547,7 +573,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: 1.6rem;
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             letter-spacing: 0.1em;
         }
 
@@ -623,7 +649,7 @@ if ($loggedIn) {
             position: fixed;
             inset: 0;
             z-index: 800;
-            background: rgba(13, 17, 23, 0.97);
+            background: var(--bg-elevated);
             backdrop-filter: blur(10px);
             flex-direction: column;
             align-items: center;
@@ -639,7 +665,7 @@ if ($loggedIn) {
             font-family: var(--font-heading);
             font-size: 2rem;
             font-weight: 300;
-            color: #fff;
+            color: var(--text-primary);
             text-decoration: none;
             letter-spacing: 0.06em;
             transition: color 0.2s;
@@ -718,13 +744,66 @@ if ($loggedIn) {
             display: none;
             background: none;
             border: none;
-            color: #fff;
+            color: var(--text-primary);
             font-size: 1.4rem;
             cursor: pointer;
         }
 
         @media (max-width: 900px) {
             .hamburger { display: block; }
+        }
+    
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s;
+        }
+        .nav-user:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .nav-user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+        .nav-user-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .nav-user-welcome {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .nav-user-name {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .nav-user-dash {
+            font-size: 0.75rem;
+            color: var(--accent-light);
+            text-decoration: none;
+            margin-left: 0.5rem;
+            font-weight: 500;
         }
     </style>
 </head>
@@ -738,11 +817,11 @@ if ($loggedIn) {
     <a href="frontend/about.php"   onclick="toggleMenu()">About</a>
     <a href="frontend/contact.php" onclick="toggleMenu()">Contact</a>
     <?php if ($loggedIn): ?>
-        <a href="<?= $dashUrl ?>" style="color:var(--accent2);">Dashboard →</a>
+        <a href="<?= $dashUrl ?>" style="color:var(--accent);">Dashboard →</a>
         <a href="<?= $isAdmin ? 'frontend/admin/dashboard.php' : 'frontend/customer/dashboard.php?section=book' ?>">Book Now</a>
     <?php else: ?>
         <a href="frontend/login.php">Sign In</a>
-        <a href="frontend/register.php" style="color:var(--accent2);">Get Started</a>
+        <a href="frontend/register.php" style="color:var(--accent);">Get Started</a>
     <?php endif; ?>
 </div>
 
@@ -908,29 +987,29 @@ if ($loggedIn) {
         <div class="why-layout">
             <div class="why-visual reveal">
                 <div class="why-card-big">
-                    <div style="font-size:.6rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.6rem;">Average Response</div>
+                    <div style="font-size:.6rem;color:var(--text-muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.6rem;">Average Response</div>
                     <div class="why-stat-big">2 hrs</div>
                     <div class="why-stat-label">From booking to service start</div>
                     <div style="margin-top:1.5rem;height:1px;background:rgba(255,255,255,.06);"></div>
                     <div style="display:flex;gap:1.5rem;margin-top:1.2rem;">
                         <div>
-                            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;font-weight:300;">98%</div>
-                            <div style="font-size:.62rem;color:var(--muted);letter-spacing:.1em;">Satisfaction</div>
+                            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--text-primary);font-weight:300;">98%</div>
+                            <div style="font-size:.62rem;color:var(--text-muted);letter-spacing:.1em;">Satisfaction</div>
                         </div>
                         <div style="width:1px;background:rgba(255,255,255,.06);"></div>
                         <div>
-                            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;font-weight:300;">500+</div>
-                            <div style="font-size:.62rem;color:var(--muted);letter-spacing:.1em;">Vehicles Serviced</div>
+                            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--text-primary);font-weight:300;">500+</div>
+                            <div style="font-size:.62rem;color:var(--text-muted);letter-spacing:.1em;">Vehicles Serviced</div>
                         </div>
                     </div>
                 </div>
                 <div class="why-card-small">
                     <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
                         <span style="color:var(--success);font-size:.8rem;">●</span>
-                        <span style="font-size:.7rem;color:var(--muted);">Booking Confirmed</span>
+                        <span style="font-size:.7rem;color:var(--text-muted);">Booking Confirmed</span>
                     </div>
-                    <div style="font-size:.82rem;color:#fff;">Oil Change — Toyota Corolla</div>
-                    <div style="font-size:.68rem;color:var(--muted);margin-top:.3rem;">Today · 10:30 AM · $25.00</div>
+                    <div style="font-size:.82rem;color:var(--text-primary);">Oil Change — Toyota Corolla</div>
+                    <div style="font-size:.68rem;color:var(--text-muted);margin-top:.3rem;">Today · 10:30 AM · $25.00</div>
                 </div>
             </div>
 
@@ -990,7 +1069,7 @@ $showReviews = !empty($liveReviews);
             <div class="section-eyebrow" style="justify-content:center;">Customer Stories</div>
             <h2 class="section-title">What our customers <em>say</em></h2>
             <?php if ($showReviews): ?>
-            <p style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Real reviews from verified customers</p>
+            <p style="font-size:.8rem;color:var(--text-muted);margin-top:.5rem">Real reviews from verified customers</p>
             <?php endif; ?>
         </div>
         <div class="testimonials-grid">
@@ -1060,12 +1139,12 @@ $showReviews = !empty($liveReviews);
                     all from one secure platform.
                 </div>
                 <div style="margin-top:1.2rem;display:flex;gap:.8rem;">
-                    <a href="frontend/contact.php" style="width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);text-decoration:none;transition:border-color .2s,color .2s;"
-                       onmouseover="this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--accent2)'"
-                       onmouseout="this.style.borderColor='rgba(255,255,255,.08)';this.style.color='var(--muted)'" title="Contact Us">✉</a>
-                    <a href="frontend/about.php" style="width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);text-decoration:none;transition:border-color .2s,color .2s;"
-                       onmouseover="this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--accent2)'"
-                       onmouseout="this.style.borderColor='rgba(255,255,255,.08)';this.style.color='var(--muted)'" title="About Us">ℹ</a>
+                    <a href="frontend/contact.php" style="width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-muted);text-decoration:none;transition:border-color .2s,color .2s;"
+                       onmouseover="this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--accent)'"
+                       onmouseout="this.style.borderColor='rgba(255,255,255,.08)';this.style.color='var(--text-muted)'" title="Contact Us">✉</a>
+                    <a href="frontend/about.php" style="width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-muted);text-decoration:none;transition:border-color .2s,color .2s;"
+                       onmouseover="this.style.borderColor='rgba(201,168,76,.3)';this.style.color='var(--accent)'"
+                       onmouseout="this.style.borderColor='rgba(255,255,255,.08)';this.style.color='var(--text-muted)'" title="About Us">ℹ</a>
                 </div>
             </div>
             <div>

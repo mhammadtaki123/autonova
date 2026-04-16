@@ -61,96 +61,96 @@ function getIncludes(string $name): array {
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
     <style>
-        :root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4;--danger:#e74c3c}
+        
         *{box-sizing:border-box;margin:0;padding:0}
-        body{background:var(--navy);font-family:'DM Sans',sans-serif;color:var(--muted);min-height:100vh}
+        body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-muted);min-height:100vh}
 
-        nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:0;background:rgba(13,17,23,.95);backdrop-filter:blur(12px);z-index:100}
+        nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;border-bottom:1px solid var(--border-subtle);position:sticky;top:0;background:rgba(13,17,23,.95);backdrop-filter:blur(12px);z-index:100}
         .nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;letter-spacing:.14em;color:rgba(255,255,255,.5);text-decoration:none}
         .nav-brand:hover{color:rgba(255,255,255,.8)}
-        .nav-back{font-size:.72rem;color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .2s}
-        .nav-back:hover{color:var(--accent2)}
+        .nav-back{font-size:.72rem;color:var(--text-muted);text-decoration:none;letter-spacing:.06em;transition:color .2s}
+        .nav-back:hover{color:var(--accent)}
         .nav-right{display:flex;align-items:center;gap:.8rem}
         .btn-nav{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.1rem;border-radius:4px;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all .2s}
-        .btn-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--navy);font-weight:500}
-        .btn-outline-nav{border:1px solid rgba(255,255,255,.15);color:var(--muted)}
-        .btn-outline-nav:hover{border-color:rgba(255,255,255,.3);color:#fff}
+        .btn-cta{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg-primary);font-weight:500}
+        .btn-outline-nav{border:1px solid rgba(255,255,255,.15);color:var(--text-muted)}
+        .btn-outline-nav:hover{border-color:rgba(255,255,255,.3);color:var(--text-primary)}
 
         .hero{padding:4rem 2.5rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start}
         @media(max-width:800px){.hero{grid-template-columns:1fr;padding:2.5rem 1.5rem 2rem}}
-        .badge-avail{display:inline-flex;align-items:center;gap:.35rem;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(201,168,76,.2);padding:.25rem .7rem;border-radius:3px;margin-bottom:1.2rem}
+        .badge-avail{display:inline-flex;align-items:center;gap:.35rem;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(201,168,76,.2);padding:.25rem .7rem;border-radius:3px;margin-bottom:1.2rem}
         .svc-icon-lg{width:64px;height:64px;background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.06));border:1px solid rgba(201,168,76,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin-bottom:1.3rem}
-        h1{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:#fff;letter-spacing:.02em;line-height:1.15;margin-bottom:.8rem}
-        .svc-desc{font-size:.88rem;line-height:1.75;color:var(--muted);max-width:560px;margin-bottom:2rem}
+        h1{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--text-primary);letter-spacing:.02em;line-height:1.15;margin-bottom:.8rem}
+        .svc-desc{font-size:.88rem;line-height:1.75;color:var(--text-muted);max-width:560px;margin-bottom:2rem}
 
         .meta-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
-        .meta-chip{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:.45rem .9rem;font-size:.73rem}
-        .meta-chip strong{color:#fff}
+        .meta-chip{background:var(--bg-secondary);border:1px solid var(--border-light);border-radius:5px;padding:.45rem .9rem;font-size:.73rem}
+        .meta-chip strong{color:var(--text-primary)}
 
         .includes{margin-top:.5rem}
-        .includes-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:.9rem}
-        .include-item{display:flex;align-items:flex-start;gap:.7rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+        .includes-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+        .include-item{display:flex;align-items:flex-start;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--border-subtle)}
         .include-item:last-child{border-bottom:none}
-        .include-check{width:18px;height:18px;border-radius:50%;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--accent2);flex-shrink:0;margin-top:1px}
+        .include-check{width:18px;height:18px;border-radius:50%;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--accent);flex-shrink:0;margin-top:1px}
         .include-text{font-size:.82rem;color:rgba(255,255,255,.75);line-height:1.5}
 
-        .book-card{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.8rem;position:sticky;top:90px}
-        .price-lg{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--accent2);margin-bottom:.2rem}
-        .price-note{font-size:.7rem;color:var(--muted);margin-bottom:1.5rem}
-        .btn-book{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--navy);font-family:'DM Sans',sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;padding:.9rem;border:none;border-radius:5px;cursor:pointer;text-align:center;text-decoration:none;display:block;transition:opacity .2s,transform .15s;margin-bottom:.75rem}
+        .book-card{background:var(--bg-secondary);border:1px solid var(--border-light);border-radius:10px;padding:1.8rem;position:sticky;top:90px}
+        .price-lg{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--accent);margin-bottom:.2rem}
+        .price-note{font-size:.7rem;color:var(--text-muted);margin-bottom:1.5rem}
+        .btn-book{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg-primary);font-family:'DM Sans',sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;padding:.9rem;border:none;border-radius:5px;cursor:pointer;text-align:center;text-decoration:none;display:block;transition:opacity .2s,transform .15s;margin-bottom:.75rem}
         .btn-book:hover{opacity:.88;transform:translateY(-1px)}
-        .btn-browse{display:block;text-align:center;font-size:.73rem;color:var(--muted);text-decoration:none;transition:color .2s}
-        .btn-browse:hover{color:var(--accent2)}
-        .divider{height:1px;background:rgba(255,255,255,.06);margin:1.3rem 0}
-        .guarantee-row{display:flex;align-items:center;gap:.6rem;font-size:.72rem;color:var(--muted);margin-bottom:.55rem}
+        .btn-browse{display:block;text-align:center;font-size:.73rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+        .btn-browse:hover{color:var(--accent)}
+        .divider{height:1px;background:var(--border-subtle);margin:1.3rem 0}
+        .guarantee-row{display:flex;align-items:center;gap:.6rem;font-size:.72rem;color:var(--text-muted);margin-bottom:.55rem}
         .guarantee-icon{font-size:.9rem;flex-shrink:0}
 
-        .section{max-width:1100px;margin:0 auto;padding:2.5rem 2.5rem;border-top:1px solid rgba(255,255,255,.05)}
+        .section{max-width:1100px;margin:0 auto;padding:2.5rem 2.5rem;border-top:1px solid var(--border-subtle)}
         @media(max-width:800px){.section{padding:2rem 1.5rem}}
-        .section-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:#fff;margin-bottom:.3rem}
-        .section-sub{font-size:.78rem;color:var(--muted);margin-bottom:1.8rem}
+        .section-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--text-primary);margin-bottom:.3rem}
+        .section-sub{font-size:.78rem;color:var(--text-muted);margin-bottom:1.8rem}
 
-        .rating-summary{display:flex;align-items:center;gap:2rem;padding:1.5rem;background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;margin-bottom:1.8rem;flex-wrap:wrap}
+        .rating-summary{display:flex;align-items:center;gap:2rem;padding:1.5rem;background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:8px;margin-bottom:1.8rem;flex-wrap:wrap}
         .rating-big{text-align:center}
-        .rating-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--accent2);line-height:1}
+        .rating-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--accent);line-height:1}
         .stars-lg{color:var(--accent);font-size:1.1rem;letter-spacing:.1rem;margin:.3rem 0}
-        .rating-count{font-size:.7rem;color:var(--muted)}
+        .rating-count{font-size:.7rem;color:var(--text-muted)}
         .bars{flex:1;min-width:180px}
         .bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
-        .bar-label{font-size:.68rem;color:var(--muted);width:30px;text-align:right;flex-shrink:0}
-        .bar-track{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
-        .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .6s ease}
-        .bar-count{font-size:.65rem;color:var(--muted);width:20px;flex-shrink:0}
+        .bar-label{font-size:.68rem;color:var(--text-muted);width:30px;text-align:right;flex-shrink:0}
+        .bar-track{flex:1;height:5px;background:var(--border-light);border-radius:3px;overflow:hidden}
+        .bar-fill{height:100%;background:linear-gradient(90deg, var(--accent), var(--accent-light));border-radius:3px;transition:width .6s ease}
+        .bar-count{font-size:.65rem;color:var(--text-muted);width:20px;flex-shrink:0}
 
         .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-        .review-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:1.2rem}
+        .review-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:8px;padding:1.2rem}
         .review-stars{color:var(--accent);font-size:.85rem;letter-spacing:.05rem;margin-bottom:.5rem}
         .review-comment{font-size:.82rem;color:rgba(255,255,255,.75);line-height:1.65;margin-bottom:.8rem}
         .review-meta{display:flex;justify-content:space-between;align-items:center}
-        .reviewer-name{font-size:.72rem;color:#fff;font-weight:500}
-        .review-date{font-size:.65rem;color:var(--muted)}
-        .empty-reviews{text-align:center;padding:2.5rem;color:var(--muted);font-size:.82rem}
+        .reviewer-name{font-size:.72rem;color:var(--text-primary);font-weight:500}
+        .review-date{font-size:.65rem;color:var(--text-muted)}
+        .empty-reviews{text-align:center;padding:2.5rem;color:var(--text-muted);font-size:.82rem}
 
         .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
-        .related-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:1.1rem;text-decoration:none;transition:all .2s;display:block}
+        .related-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:8px;padding:1.1rem;text-decoration:none;transition:all .2s;display:block}
         .related-card:hover{border-color:rgba(201,168,76,.25);background:rgba(201,168,76,.04);transform:translateY(-2px)}
-        .related-name{font-size:.85rem;color:#fff;margin-bottom:.3rem}
-        .related-meta{font-size:.7rem;color:var(--muted)}
-        .related-price{font-size:.85rem;color:var(--accent2);font-weight:500}
+        .related-name{font-size:.85rem;color:var(--text-primary);margin-bottom:.3rem}
+        .related-meta{font-size:.7rem;color:var(--text-muted)}
+        .related-price{font-size:.85rem;color:var(--accent);font-weight:500}
 
-        .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.1);border-top-color:var(--accent2);border-radius:50%;animation:spin .6s linear infinite;margin:1rem auto;display:block}
+        .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--border-medium);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin:1rem auto;display:block}
         @keyframes spin{to{transform:rotate(360deg)}}
 
-        .review-form{background:var(--navy2);border:1px solid rgba(201,168,76,.12);border-radius:8px;padding:1.5rem;margin-bottom:1.8rem}
-        .form-title{font-size:.9rem;color:#fff;margin-bottom:1rem;font-weight:500}
+        .review-form{background:var(--bg-secondary);border:1px solid rgba(201,168,76,.12);border-radius:8px;padding:1.5rem;margin-bottom:1.8rem}
+        .form-title{font-size:.9rem;color:var(--text-primary);margin-bottom:1rem;font-weight:500}
         .star-picker{display:flex;gap:.3rem;margin-bottom:1rem;flex-direction:row-reverse;justify-content:flex-end}
         .star-picker input{display:none}
         .star-picker label{font-size:1.6rem;color:rgba(255,255,255,.15);cursor:pointer;transition:color .15s}
         .star-picker label:hover,.star-picker label:hover~label,.star-picker input:checked~label{color:var(--accent)}
-        textarea.rev-txt{width:100%;background:var(--navy3);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.7rem .9rem;border-radius:5px;resize:vertical;min-height:80px;outline:none;transition:border-color .2s}
+        textarea.rev-txt{width:100%;background:var(--bg-tertiary);border:1px solid var(--border-light);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.7rem .9rem;border-radius:5px;resize:vertical;min-height:80px;outline:none;transition:border-color .2s}
         textarea.rev-txt:focus{border-color:rgba(201,168,76,.4)}
         textarea.rev-txt::placeholder{color:#3d4657}
-        .btn-submit-rev{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--navy);font-family:'DM Sans',sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1.3rem;border:none;border-radius:4px;cursor:pointer;margin-top:.75rem;transition:opacity .2s}
+        .btn-submit-rev{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg-primary);font-family:'DM Sans',sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1.3rem;border:none;border-radius:4px;cursor:pointer;margin-top:.75rem;transition:opacity .2s}
         .btn-submit-rev:hover{opacity:.88}
         .btn-submit-rev:disabled{opacity:.5;cursor:not-allowed}
         .rev-msg{font-size:.75rem;margin-top:.5rem;padding:.5rem .8rem;border-radius:4px;display:none}
@@ -208,7 +208,7 @@ function getIncludes(string $name): array {
         <?php if ($loggedIn && !$isAdmin): ?>
             <a href="book_service.php?service_id=<?= $service['service_id'] ?>" class="btn-book">Book This Service →</a>
         <?php elseif ($isAdmin): ?>
-            <a href="<?= $dashUrl ?>" class="btn-book" style="background:var(--navy3);color:var(--muted);border:1px solid rgba(255,255,255,.08)">Go to Dashboard</a>
+            <a href="<?= $dashUrl ?>" class="btn-book" style="background:var(--bg-tertiary);color:var(--text-muted);border:1px solid rgba(255,255,255,.08)">Go to Dashboard</a>
         <?php else: ?>
             <a href="register.php" class="btn-book">Create Account to Book</a>
             <a href="login.php" class="btn-browse">Already have an account? Sign in →</a>
@@ -265,7 +265,7 @@ const LOGGED_IN  = <?= $loggedIn ? 'true' : 'false' ?>;
 const IS_ADMIN   = <?= $isAdmin  ? 'true' : 'false' ?>;
 
 function stars(n, total=5) {
-    return '★'.repeat(Math.round(n)) + '☆'.repeat(total - Math.round(n));
+    return '⭐'.repeat(Math.round(n)) + ''◦'.repeat(total - Math.round(n));
 }
 function fmt(d) {
     return new Date(d).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
@@ -364,13 +364,13 @@ async function loadReviewForm() {
         <div class="form-title">Write a Review</div>
         ${reviewable.length > 1 ? `
         <div style="margin-bottom:.9rem">
-            <label style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.35rem">Select Booking</label>
-            <select id="revBookingId" style="width:100%;background:var(--navy3);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.65rem .9rem;border-radius:5px;outline:none">
+            <label style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:.35rem">Select Booking</label>
+            <select id="revBookingId" style="width:100%;background:var(--bg-tertiary);border:1px solid var(--border-light);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.65rem .9rem;border-radius:5px;outline:none">
                 ${options}
             </select>
         </div>` : `<input type="hidden" id="revBookingId" value="${reviewable[0].booking_id}">`}
         <div style="margin-bottom:.9rem">
-            <label style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem">Your Rating</label>
+            <label style="font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:.5rem">Your Rating</label>
             <div class="star-picker">
                 ${[5,4,3,2,1].map(n=>`
                 <input type="radio" name="starRating" id="star${n}" value="${n}">
@@ -432,5 +432,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

@@ -12,71 +12,104 @@ $dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh}
-.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
-.nav-links{display:flex;gap:1.5rem;align-items:center}
-.nav-link{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s}
-.nav-link:hover{color:var(--accent2)}
-.nav-cta{font-size:.72rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117;padding:.42rem .95rem;border-radius:4px;text-decoration:none;font-weight:500}
 
-.hero{min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.08) 0%,transparent 70%),linear-gradient(160deg,#0d1117,#0f1825 60%,#0d1117)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh}
+.topnav{background:var(--bg-elevated);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle);padding:.95rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-link{font-size:.75rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.nav-link:hover{color:var(--accent)}
+.nav-cta{font-size:.72rem;background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;padding:.42rem .95rem;border-radius:4px;text-decoration:none;font-weight:500}
+
+
+        .hero {
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5rem 2rem;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .hero::before {
+            background: 
+                radial-gradient(ellipse 70% 60% at 50% 0%, #131d30 0%, transparent 75%),
+                radial-gradient(ellipse 50% 70% at 80% 50%, #0e1824 0%, transparent 60%),
+                var(--bg-primary);
+        }
+        [data-theme="light"] .hero::before {
+            background: 
+                
+                
+                var(--bg-primary);
+        }
+        .hero-content { position: relative; z-index: 1; }
+    
 .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.25),transparent)}
 .hero-eyebrow{font-size:.62rem;color:var(--accent);letter-spacing:.35em;text-transform:uppercase;margin-bottom:1.2rem}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:#fff;line-height:1.15;margin-bottom:1.2rem;max-width:700px}
-.hero-title em{font-style:italic;color:var(--accent2)}
-.hero-sub{font-size:.9rem;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:2rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--text-primary);line-height:1.15;margin-bottom:1.2rem;max-width:700px}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:.9rem;color:var(--text-muted);max-width:520px;line-height:1.8;margin-bottom:2rem}
 .hero-cta{display:flex;gap:.8rem}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:600;letter-spacing:.15em;padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;transition:opacity .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:600;letter-spacing:.15em;padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;transition:opacity .2s}
 .btn-primary:hover{opacity:.88}
-.btn-secondary{background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--accent2);font-family:'DM Sans',sans-serif;font-size:.73rem;letter-spacing:.15em;padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;transition:all .2s}
+.btn-secondary{background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--accent);font-family:'DM Sans',sans-serif;font-size:.73rem;letter-spacing:.15em;padding:.8rem 1.8rem;border-radius:4px;text-decoration:none;transition:all .2s}
 .btn-secondary:hover{background:rgba(201,168,76,.07);border-color:var(--accent)}
 
-.stats-bar{background:var(--navy2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);padding:1.8rem 2rem;display:flex;justify-content:center;gap:5rem;flex-wrap:wrap}
+.stats-bar{background:var(--bg-secondary);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:1.8rem 2rem;display:flex;justify-content:center;gap:5rem;flex-wrap:wrap}
 .stat-item{text-align:center}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--accent2);line-height:1}
-.stat-lbl{font-size:.62rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.35rem}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--accent);line-height:1}
+.stat-lbl{font-size:.62rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.35rem}
 
 .section{padding:5rem 2rem}
 .section-inner{max-width:1040px;margin:0 auto}
 .section-tag{font-size:.62rem;color:var(--accent);letter-spacing:.3em;text-transform:uppercase;margin-bottom:.8rem}
-.section-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:#fff;margin-bottom:1.2rem;max-width:600px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--text-primary);margin-bottom:1.2rem;max-width:600px}
 .section-body{font-size:.87rem;color:#8892a4;line-height:1.85;max-width:600px}
 .section-body p{margin-bottom:1rem}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 
-.values-section{background:var(--navy2);padding:5rem 2rem;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.values-section{background:var(--bg-secondary);padding:5rem 2rem;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
 .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
-.value-card{background:var(--navy3);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:1.6rem;transition:border-color .25s,transform .25s}
+.value-card{background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.6rem;transition:border-color .25s,transform .25s}
 .value-card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-3px)}
 .value-icon{font-size:1.8rem;margin-bottom:1rem}
-.value-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:#fff;margin-bottom:.5rem}
-.value-desc{font-size:.78rem;color:var(--muted);line-height:1.7}
+.value-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:var(--text-primary);margin-bottom:.5rem}
+.value-desc{font-size:.78rem;color:var(--text-muted);line-height:1.7}
 
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.5rem}
-.team-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;overflow:hidden;transition:border-color .2s}
+.team-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden;transition:border-color .2s}
 .team-card:hover{border-color:rgba(201,168,76,.2)}
-.team-avatar{height:120px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--navy)}
+.team-avatar{height:120px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--bg-primary)}
 .team-info{padding:1rem 1.2rem}
-.team-name{font-size:.9rem;color:#fff;font-weight:400;margin-bottom:.2rem}
-.team-role{font-size:.65rem;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
-.team-bio{font-size:.73rem;color:var(--muted);line-height:1.65}
+.team-name{font-size:.9rem;color:var(--text-primary);font-weight:400;margin-bottom:.2rem}
+.team-role{font-size:.65rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+.team-bio{font-size:.73rem;color:var(--text-muted);line-height:1.65}
 
 .process-steps{display:flex;flex-direction:column;gap:1.1rem;margin-top:2rem}
-.step{display:flex;gap:1.2rem;align-items:flex-start;padding:1.1rem 1.3rem;background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:8px;transition:border-color .2s}
+.step{display:flex;gap:1.2rem;align-items:flex-start;padding:1.1rem 1.3rem;background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:8px;transition:border-color .2s}
 .step:hover{border-color:rgba(201,168,76,.15)}
 .step-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--accent);line-height:1;flex-shrink:0;width:35px}
-.step-title{font-size:.85rem;color:#fff;font-weight:400;margin-bottom:.3rem}
-.step-desc{font-size:.77rem;color:var(--muted);line-height:1.65}
+.step-title{font-size:.85rem;color:var(--text-primary);font-weight:400;margin-bottom:.3rem}
+.step-desc{font-size:.77rem;color:var(--text-muted);line-height:1.65}
 
 .cta-band{background:linear-gradient(135deg,#131c2e,#1a2540);border-top:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);padding:4rem 2rem;text-align:center}
-.cta-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:#fff;margin-bottom:.7rem}
-.cta-sub{font-size:.83rem;color:var(--muted);margin-bottom:1.8rem}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--text-primary);margin-bottom:.7rem}
+.cta-sub{font-size:.83rem;color:var(--text-muted);margin-bottom:1.8rem}
 
-.footer-note{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:var(--muted)}
-.footer-note a{color:var(--accent2);text-decoration:none}
+.footer-note{text-align:center;padding:2rem;border-top:1px solid var(--border-subtle);font-size:.75rem;color:var(--text-muted)}
+.footer-note a{color:var(--accent);text-decoration:none}
 @media(max-width:900px){.two-col,.values-grid,.team-grid{grid-template-columns:1fr}.stats-bar{gap:2.5rem}}
 @media(max-width:600px){.hero-title{font-size:2.2rem}.hero-cta{flex-direction:column;align-items:center}}
 </style>
@@ -96,7 +129,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   </div>
 </nav>
 
-<section class="hero">
+<section class="hero"><div class="hero-content">
   <div class="hero-eyebrow">About Autonova</div>
   <h1 class="hero-title">Vehicle repair, <em>reimagined</em> for the modern driver.</h1>
   <p class="hero-sub">We built Autonova because booking a car service should be as seamless as booking a flight — transparent pricing, real-time progress, and zero surprises.</p>
@@ -106,7 +139,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <?php endif; ?>
     <a href="contact.php" class="btn-secondary">Get in Touch</a>
   </div>
-</section>
+</div></section>
 
 <div class="stats-bar">
   <div class="stat-item"><div class="stat-num">500+</div><div class="stat-lbl">Services Completed</div></div>
@@ -126,7 +159,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
         <p>Our certified technicians use the same platform you do — every status update they log is instantly visible in your dashboard. No phone calls, no guessing.</p>
       </div>
     </div>
-    <div style="background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1rem">
+    <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1rem">
       <?php
       $pillars = [
         ['🔍','Transparent Pricing','Fixed prices, no hidden fees. You see the full cost before you book — always.'],
@@ -135,17 +168,17 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
         ['🛡','Certified Technicians','Every technician is vetted, trained, and reviewed after each service.'],
       ];
       foreach ($pillars as [$icon,$title,$desc]): ?>
-      <div style="display:flex;gap:.9rem;align-items:flex-start;padding:.9rem;background:var(--navy3);border-radius:7px">
+      <div style="display:flex;gap:.9rem;align-items:flex-start;padding:.9rem;background:var(--bg-tertiary);border-radius:7px">
         <span style="font-size:1.3rem;flex-shrink:0"><?= $icon ?></span>
         <div>
-          <div style="font-size:.83rem;color:#fff;font-weight:400;margin-bottom:.25rem"><?= $title ?></div>
-          <div style="font-size:.73rem;color:var(--muted);line-height:1.6"><?= $desc ?></div>
+          <div style="font-size:.83rem;color:var(--text-primary);font-weight:400;margin-bottom:.25rem"><?= $title ?></div>
+          <div style="font-size:.73rem;color:var(--text-muted);line-height:1.6"><?= $desc ?></div>
         </div>
       </div>
       <?php endforeach; ?>
     </div>
   </div>
-</section>
+</div></section>
 
 <section class="values-section">
   <div style="max-width:1040px;margin:0 auto">
@@ -170,7 +203,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
       <?php endforeach; ?>
     </div>
   </div>
-</section>
+</div></section>
 
 <section class="section">
   <div class="section-inner two-col">
@@ -198,23 +231,23 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     </div>
     <div style="display:flex;flex-direction:column;gap:1rem">
       <div style="background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(201,168,76,.02));border:1px solid rgba(201,168,76,.12);border-radius:10px;padding:1.8rem;text-align:center">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--accent2);line-height:1">30 min</div>
-        <div style="font-size:.68rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.4rem">Average booking time</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--accent);line-height:1">30 min</div>
+        <div style="font-size:.68rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.4rem">Average booking time</div>
       </div>
-      <div style="background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:1.4rem">
+      <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.4rem">
         <div style="font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem">Opening Hours</div>
         <?php
         $hours = [['Mon – Fri','8:00 AM – 6:00 PM'],['Saturday','9:00 AM – 4:00 PM'],['Sunday','Closed']];
         foreach ($hours as [$d,$t]): ?>
-        <div style="display:flex;justify-content:space-between;font-size:.78rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04)">
-          <span style="color:var(--muted)"><?= $d ?></span>
-          <span style="color:<?= $d==='Sunday' ? 'var(--muted)' : '#fff' ?>"><?= $t ?></span>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;padding:.4rem 0;border-bottom:1px solid var(--border-subtle)">
+          <span style="color:var(--text-muted)"><?= $d ?></span>
+          <span style="color:<?= $d==='Sunday' ? 'var(--text-muted)' : '#fff' ?>"><?= $t ?></span>
         </div>
         <?php endforeach; ?>
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
 <div class="cta-band">
   <h2 class="cta-title">Ready to book your first service?</h2>
@@ -237,5 +270,6 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
   <a href="faq.php">FAQ</a>
 </div>
 
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

@@ -87,14 +87,13 @@
         document.body.appendChild(button);
     }
 
-    // Initialize on DOM ready
+    // Initialize theme IMMEDIATELY to prevent FOUC
+    initTheme();
+
+    // Initialize UI on DOM ready
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            initTheme();
-            addThemeToggle();
-        });
+        document.addEventListener('DOMContentLoaded', addThemeToggle);
     } else {
-        initTheme();
         addThemeToggle();
     }
 

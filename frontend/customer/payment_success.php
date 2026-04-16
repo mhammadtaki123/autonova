@@ -43,67 +43,67 @@ $isPaid   = ($data['payment_status'] === 'successful');
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
 <style>
-:root{--navy:#0d1117;--navy2:#161b27;--navy3:#1e2536;--accent:#c9a84c;--accent2:#e8c97a;--muted:#8892a4;--success:#2ecc71}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-height:100vh}
-.topnav{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.05);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:#fff;letter-spacing:.1em;text-decoration:none}
-.nav-back{font-size:.73rem;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .2s}
-.nav-back:hover{color:var(--accent2)}
+body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh}
+.topnav{background:var(--bg-secondary);border-bottom:1px solid var(--border-subtle);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
+.nav-back{font-size:.73rem;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .2s}
+.nav-back:hover{color:var(--accent)}
 .page{max-width:700px;margin:0 auto;padding:3rem 1.5rem 5rem}
 
 .success-hero{text-align:center;padding:2.5rem 1rem 2rem;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
 @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 .check-ring{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(46,204,113,.08));border:2px solid rgba(46,204,113,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:2rem}
-.success-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:#fff;margin-bottom:.5rem}
-.success-sub{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:420px;margin:0 auto 1.4rem}
-.ref-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);color:var(--accent2);font-size:.73rem;padding:.45rem 1rem;border-radius:20px;letter-spacing:.1em}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--text-primary);margin-bottom:.5rem}
+.success-sub{font-size:.85rem;color:var(--text-muted);line-height:1.7;max-width:420px;margin:0 auto 1.4rem}
+.ref-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);color:var(--accent);font-size:.73rem;padding:.45rem 1rem;border-radius:20px;letter-spacing:.1em}
 
-.conf-card{background:var(--navy2);border:1px solid rgba(255,255,255,.05);border-radius:12px;overflow:hidden;margin:1.5rem 0}
-.conf-head{padding:1rem 1.4rem;background:var(--navy3);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between}
-.conf-head h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:#fff}
+.conf-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:12px;overflow:hidden;margin:1.5rem 0}
+.conf-head{padding:1rem 1.4rem;background:var(--bg-tertiary);border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between}
+.conf-head h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary)}
 .status-badge{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.28rem .65rem;border-radius:20px;font-weight:500}
 .badge-confirmed{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.25);color:#2ecc71}
 .badge-pending{background:rgba(241,196,15,.1);border:1px solid rgba(241,196,15,.25);color:#f1c40f}
 .conf-body{padding:1.4rem}
 
-.service-block{display:flex;align-items:center;gap:1rem;background:var(--navy3);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.service-block{display:flex;align-items:center;gap:1rem;background:var(--bg-tertiary);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.2rem}
 .sb-icon{width:48px;height:48px;border-radius:10px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
-.sb-name{font-size:.95rem;color:#fff;font-weight:400;margin-bottom:.2rem}
-.sb-dur{font-size:.7rem;color:var(--muted)}
+.sb-name{font-size:.95rem;color:var(--text-primary);font-weight:400;margin-bottom:.2rem}
+.sb-dur{font-size:.7rem;color:var(--text-muted)}
 
-.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.82rem}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border-subtle);font-size:.82rem}
 .detail-row:last-child{border-bottom:none}
-.dr-key{color:var(--muted);display:flex;align-items:center;gap:.4rem}
-.dr-val{color:#fff;text-align:right}
+.dr-key{color:var(--text-muted);display:flex;align-items:center;gap:.4rem}
+.dr-val{color:var(--text-primary);text-align:right}
 
-.total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 0;margin-top:.5rem;border-top:1px solid rgba(255,255,255,.07)}
-.total-lbl{font-size:.62rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0 0;margin-top:.5rem;border-top:1px solid var(--border-light)}
+.total-lbl{font-size:.62rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase}
 .total-amt{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--success)}
 
 .timeline{margin-top:1.2rem}
-.tl-title{font-size:.62rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem}
+.tl-title{font-size:.62rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem}
 .tl-item{display:flex;gap:.9rem;margin-bottom:.8rem}
 .tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
 .tl-dot.done{background:var(--success)}
 .tl-dot.pend{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2)}
-.tl-label{font-size:.78rem;color:#fff;margin-bottom:.12rem}
-.tl-time{font-size:.65rem;color:var(--muted)}
+.tl-label{font-size:.78rem;color:var(--text-primary);margin-bottom:.12rem}
+.tl-time{font-size:.65rem;color:var(--text-muted)}
 
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.5rem}
 .btn{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.85rem 1.2rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
-.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0d1117}
+.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117}
 .btn-gold:hover{opacity:.88;transform:translateY(-1px)}
-.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--muted)}
-.btn-outline:hover{border-color:rgba(201,168,76,.3);color:var(--accent2)}
+.btn-outline{background:transparent;border:1px solid var(--border-medium);color:var(--text-muted)}
+.btn-outline:hover{border-color:rgba(201,168,76,.3);color:var(--accent)}
 
 .next-card{background:linear-gradient(135deg,rgba(201,168,76,.04),rgba(201,168,76,.02));border:1px solid rgba(201,168,76,.1);border-radius:10px;padding:1.4rem;margin-top:1.2rem}
 .next-title{font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.9rem}
 .next-step{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.75rem}
 .next-step:last-child{margin-bottom:0}
 .ns-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--accent);font-weight:300;line-height:1;flex-shrink:0;width:22px}
-.ns-text{font-size:.78rem;color:var(--muted);line-height:1.6}
-.ns-text strong{color:#fff}
+.ns-text{font-size:.78rem;color:var(--text-muted);line-height:1.6}
+.ns-text strong{color:var(--text-primary)}
 
 @media(max-width:600px){.actions{grid-template-columns:1fr}}
 </style>
@@ -122,7 +122,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     <h1 class="success-title"><?= $isPaid ? 'Booking Confirmed!' : 'Booking Created!' ?></h1>
     <p class="success-sub">
       <?php if ($isPaid): ?>
-        Your payment was processed successfully. Your appointment for <strong style="color:#fff"><?= htmlspecialchars($data['service_name']) ?></strong> is now confirmed.
+        Your payment was processed successfully. Your appointment for <strong style="color:var(--text-primary)"><?= htmlspecialchars($data['service_name']) ?></strong> is now confirmed.
       <?php else: ?>
         Your booking has been created. Payment will be collected upon arrival.
       <?php endif; ?>
@@ -152,13 +152,13 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
       <div class="detail-row"><span class="dr-key">📅 Date</span><span class="dr-val"><?= $bookDate ?></span></div>
       <div class="detail-row"><span class="dr-key">⏰ Time</span><span class="dr-val"><?= $bookTime ?></span></div>
       <div class="detail-row"><span class="dr-key">👤 Customer</span><span class="dr-val"><?= $name ?></span></div>
-      <div class="detail-row"><span class="dr-key"># Booking ID</span><span class="dr-val" style="color:var(--muted)">#<?= $booking_id ?></span></div>
+      <div class="detail-row"><span class="dr-key"># Booking ID</span><span class="dr-val" style="color:var(--text-muted)">#<?= $booking_id ?></span></div>
       <?php if ($isPaid): ?>
       <div class="detail-row"><span class="dr-key">💳 Method</span><span class="dr-val"><?= $method ?></span></div>
       <div class="detail-row"><span class="dr-key">🕐 Paid At</span><span class="dr-val" style="font-size:.75rem"><?= $paidAt ?></span></div>
       <?php endif; ?>
       <?php if (!empty($data['notes'])): ?>
-      <div class="detail-row"><span class="dr-key">📝 Notes</span><span class="dr-val" style="font-size:.75rem;color:var(--muted)"><?= htmlspecialchars($data['notes']) ?></span></div>
+      <div class="detail-row"><span class="dr-key">📝 Notes</span><span class="dr-val" style="font-size:.75rem;color:var(--text-muted)"><?= htmlspecialchars($data['notes']) ?></span></div>
       <?php endif; ?>
 
       <div class="total-row">
@@ -191,7 +191,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
         <div class="tl-item">
           <div class="tl-dot <?= $done ? 'done' : 'pend' ?>"></div>
           <div class="tl-content">
-            <div class="tl-label" style="color:<?= $done ? '#fff' : 'var(--muted)' ?>"><?= $label ?></div>
+            <div class="tl-label" style="color:<?= $done ? '#fff' : 'var(--text-muted)' ?>"><?= $label ?></div>
             <div class="tl-time"><?= $done ? $time : $default ?></div>
           </div>
         </div>
@@ -213,7 +213,7 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
     </div>
     <div class="next-step">
       <div class="ns-num">3</div>
-      <div class="ns-text"><strong>Track in Real Time</strong> — Watch your service progress live from the <a href="dashboard.php#track" style="color:var(--accent2)">Track Progress</a> section of your dashboard.</div>
+      <div class="ns-text"><strong>Track in Real Time</strong> — Watch your service progress live from the <a href="dashboard.php#track" style="color:var(--accent)">Track Progress</a> section of your dashboard.</div>
     </div>
     <?php if (!$isPaid): ?>
     <div class="next-step">
@@ -230,5 +230,6 @@ body{background:var(--navy);font-family:'DM Sans',sans-serif;color:#cbd5e1;min-h
 
 </div>
 
+<script src="../assets/js/theme.js"></script>
 </body>
 </html>

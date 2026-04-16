@@ -34,32 +34,28 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
     <style>
-        :root {
-            --navy:    #0d1117; --navy2: #161b27; --navy3: #1e2536; --navy4: #252d3f;
-            --accent:  #c9a84c; --accent2:#e8c97a; --muted: #8892a4;
-            --success: #2ecc71; --danger: #e74c3c;
-        }
+        
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--navy); font-family: 'DM Sans', sans-serif; color: #cbd5e1; min-height: 100vh; }
+        body { background: var(--bg-primary); font-family: 'DM Sans', sans-serif; color: var(--text-secondary); min-height: 100vh; }
 
         .navbar {
-            background: var(--navy2); border-bottom: 1px solid rgba(255,255,255,.05);
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle);
             padding: 1rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
             position: sticky; top: 0; z-index: 100;
         }
         .nav-brand {
             font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
-            font-weight: 300; color: #fff; letter-spacing: .12em; text-decoration: none;
+            font-weight: 300; color: var(--text-primary); letter-spacing: .12em; text-decoration: none;
         }
         .nav-brand span { color: var(--accent); }
         .nav-back {
-            font-size: .75rem; color: var(--muted); text-decoration: none;
+            font-size: .75rem; color: var(--text-muted); text-decoration: none;
             transition: color .2s; letter-spacing: .08em;
         }
-        .nav-back:hover { color: var(--accent2); }
+        .nav-back:hover { color: var(--accent); }
 
         .steps-bar {
-            background: var(--navy2); border-bottom: 1px solid rgba(255,255,255,.04);
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle);
             padding: 1.2rem 2.5rem;
         }
         .steps-inner {
@@ -69,15 +65,15 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
         .step-wrap { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
         .step-dot {
             width: 28px; height: 28px; border-radius: 50%;
-            border: 2px solid rgba(255,255,255,.1); flex-shrink: 0;
+            border: 2px solid var(--border-medium); flex-shrink: 0;
             display: flex; align-items: center; justify-content: center;
-            font-size: .65rem; color: var(--muted); transition: all .3s;
+            font-size: .65rem; color: var(--text-muted); transition: all .3s;
         }
-        .step-dot.active { border-color: var(--accent); color: var(--accent2); }
-        .step-dot.done   { background: var(--accent); border-color: var(--accent); color: var(--navy); }
-        .step-label { font-size: .62rem; color: var(--muted); white-space: nowrap; }
-        .step-label.active { color: var(--accent2); }
-        .step-line { flex: 1; height: 1px; background: rgba(255,255,255,.07); margin: 0 .5rem; transition: background .3s; }
+        .step-dot.active { border-color: var(--accent); color: var(--accent); }
+        .step-dot.done   { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
+        .step-label { font-size: .62rem; color: var(--text-muted); white-space: nowrap; }
+        .step-label.active { color: var(--accent); }
+        .step-line { flex: 1; height: 1px; background: var(--border-light); margin: 0 .5rem; transition: background .3s; }
         .step-line.done { background: rgba(201,168,76,.35); }
 
         .page-wrap {
@@ -86,48 +82,51 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
         }
 
         .form-card {
-            background: var(--navy2); border: 1px solid rgba(255,255,255,.05);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+            background: var(--bg-secondary); border: 1px solid var(--border-subtle);
             border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem;
         }
         .form-card-header {
             padding: 1.1rem 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,.05);
-            background: var(--navy3);
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-tertiary);
             display: flex; align-items: center; gap: .75rem;
         }
         .header-num {
             width: 26px; height: 26px; border-radius: 50%;
             background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.25);
             display: flex; align-items: center; justify-content: center;
-            font-size: .68rem; color: var(--accent2); flex-shrink: 0;
+            font-size: .68rem; color: var(--accent); flex-shrink: 0;
         }
         .form-card-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem; font-weight: 300; color: #fff;
+            font-size: 1.1rem; font-weight: 300; color: var(--text-primary);
         }
         .form-card-body { padding: 1.5rem; }
 
         .form-row   { margin-bottom: 1.1rem; }
         .form-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.1rem; }
         .form-label {
-            display: block; font-size: .63rem; color: var(--muted);
+            display: block; font-size: .63rem; color: var(--text-muted);
             letter-spacing: .18em; text-transform: uppercase; margin-bottom: .45rem;
         }
         .form-input, .form-select, .form-textarea {
-            width: 100%; background: var(--navy3); border: 1px solid rgba(255,255,255,.07);
-            color: #fff; font-family: 'DM Sans', sans-serif; font-size: .87rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+            width: 100%; background: var(--bg-tertiary); border: 1px solid var(--border-light);
+            color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: .87rem;
             padding: .72rem 1rem; border-radius: 5px; outline: none; transition: border-color .2s;
         }
         .form-input:focus, .form-select:focus, .form-textarea:focus {
             border-color: rgba(201,168,76,.45);
         }
         .form-input::placeholder { color: #3d4657; }
-        .form-select option { background: var(--navy3); }
+        .form-select option { background: var(--bg-tertiary); }
         .form-textarea { resize: vertical; min-height: 80px; }
 
         .service-picker { display: grid; grid-template-columns: repeat(2,1fr); gap: .8rem; }
         .service-option {
-            background: var(--navy3); border: 2px solid rgba(255,255,255,.06);
+            background: var(--bg-tertiary); border: 2px solid var(--border-subtle);
             border-radius: 8px; padding: 1rem 1.1rem; cursor: pointer; transition: all .2s;
             display: flex; align-items: center; gap: .85rem;
         }
@@ -136,23 +135,23 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
             border-color: var(--accent); background: rgba(201,168,76,.07);
         }
         .svc-icon { font-size: 1.3rem; flex-shrink: 0; }
-        .svc-name { font-size: .83rem; color: #fff; font-weight: 400; }
-        .svc-meta { font-size: .67rem; color: var(--muted); margin-top: .15rem; }
+        .svc-name { font-size: .83rem; color: var(--text-primary); font-weight: 400; }
+        .svc-meta { font-size: .67rem; color: var(--text-muted); margin-top: .15rem; }
 
         .slot-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .5rem; }
         .slot-btn {
-            background: var(--navy3); border: 1px solid rgba(255,255,255,.07);
-            color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: .75rem;
+            background: var(--bg-tertiary); border: 1px solid var(--border-light);
+            color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: .75rem;
             padding: .55rem .4rem; border-radius: 5px; cursor: pointer; text-align: center;
             transition: all .2s;
         }
-        .slot-btn:hover    { border-color: rgba(201,168,76,.3); color: #fff; }
-        .slot-btn.selected { background: rgba(201,168,76,.1); border-color: var(--accent); color: var(--accent2); }
+        .slot-btn:hover    { border-color: rgba(201,168,76,.3); color: var(--text-primary); }
+        .slot-btn.selected { background: rgba(201,168,76,.1); border-color: var(--accent); color: var(--accent); }
         .slot-btn.taken    { opacity: .35; cursor: not-allowed; }
-        .slot-loading { font-size: .75rem; color: var(--muted); padding: 1rem 0; text-align: center; }
+        .slot-loading { font-size: .75rem; color: var(--text-muted); padding: 1rem 0; text-align: center; }
 
         .summary-box {
-            background: var(--navy3); border: 1px solid rgba(255,255,255,.05);
+            background: var(--bg-tertiary); border: 1px solid var(--border-subtle);
             border-radius: 8px; padding: 1.2rem 1.4rem; margin-top: .5rem;
         }
         .summary-row {
@@ -160,19 +159,19 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
             font-size: .82rem; margin-bottom: .7rem;
         }
         .summary-row:last-child { margin-bottom: 0; }
-        .summary-row-label { color: var(--muted); }
-        .summary-row-val   { color: #fff; }
+        .summary-row-label { color: var(--text-muted); }
+        .summary-row-val   { color: var(--text-primary); }
         .summary-total {
             display: flex; justify-content: space-between; align-items: center;
             padding-top: .9rem; margin-top: .9rem;
-            border-top: 1px solid rgba(255,255,255,.06);
+            border-top: 1px solid var(--border-subtle);
         }
-        .total-label { font-size: .63rem; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
-        .total-val { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--accent2); }
+        .total-label { font-size: .63rem; color: var(--text-muted); letter-spacing: .15em; text-transform: uppercase; }
+        .total-val { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--accent); }
 
         .btn-primary {
-            width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: var(--navy); font-family: 'DM Sans', sans-serif;
+            width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent));
+            color: var(--bg-primary); font-family: 'DM Sans', sans-serif;
             font-weight: 500; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
             padding: .95rem; border: none; border-radius: 6px; cursor: pointer;
             transition: opacity .2s, transform .15s;
@@ -182,11 +181,11 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
 
         .alert { padding: .75rem 1rem; border-radius: 5px; font-size: .8rem; margin-bottom: 1rem; display: none; }
         .alert-error   { background: rgba(231,76,60,.1);  border: 1px solid rgba(231,76,60,.3);  color: #f08080; }
-        .alert-success { background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3); color: var(--accent2); }
+        .alert-success { background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3); color: var(--accent); }
 
         .spinner {
             display: inline-block; width: 13px; height: 13px;
-            border: 2px solid rgba(13,17,23,.3); border-top-color: var(--navy);
+            border: 2px solid rgba(13,17,23,.3); border-top-color: var(--bg-primary);
             border-radius: 50%; animation: spin .6s linear infinite;
             margin-right: .4rem; vertical-align: middle;
         }
@@ -203,7 +202,7 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
 </head>
 <body>
 
-<nav class="navbar">
+<nav class="navbar premium-nav">
     <a href="../index.php" class="nav-brand">AUTO<span>NOVA</span></a>
     <a href="browse_services.php" class="nav-back">← Back to Services</a>
 </nav>
@@ -287,7 +286,7 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
                     <div>
                         <label class="form-label">Selected Time</label>
                         <div id="selectedTimeDisplay"
-                             style="font-size:.85rem;color:var(--muted);padding:.72rem 0;">
+                             style="font-size:.85rem;color:var(--text-muted);padding:.72rem 0;">
                             — pick a slot below
                         </div>
                     </div>
@@ -299,9 +298,9 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
                 </div>
 
                 <div class="form-row" style="margin-top:1.3rem;">
-                    <label class="form-label">Vehicle <span style="font-size:.6rem;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(optional — select the car being serviced)</span></label>
+                    <label class="form-label">Vehicle <span style="font-size:.6rem;color:var(--text-muted);font-weight:400;text-transform:none;letter-spacing:0">(optional — select the car being serviced)</span></label>
                     <div id="bsVehicleSlots" style="margin-top:.5rem">
-                        <div style="font-size:.73rem;color:var(--muted)">Loading your vehicles…</div>
+                        <div style="font-size:.73rem;color:var(--text-muted)">Loading your vehicles…</div>
                     </div>
                 </div>
 
@@ -314,7 +313,7 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
         </div>
 
         <div style="display:flex;gap:.8rem;justify-content:space-between;">
-            <button class="btn-primary" style="max-width:160px;background:var(--navy3);color:var(--muted);border:1px solid rgba(255,255,255,.08);"
+            <button class="btn-primary" style="max-width:160px;background:var(--bg-tertiary);color:var(--text-muted);border:1px solid rgba(255,255,255,.08);"
                     onclick="goStep(1)">← Back</button>
             <button class="btn-primary" style="max-width:220px;" onclick="goStep(3)">
                 Review Booking →
@@ -348,11 +347,11 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
                     </div>
                     <div class="summary-row" id="confirmVehicleRow" style="display:none;">
                         <span class="summary-row-label">Vehicle</span>
-                        <span class="summary-row-val" id="confirmVehicle" style="font-size:.75rem;color:var(--muted);text-align:right;max-width:240px;">—</span>
+                        <span class="summary-row-val" id="confirmVehicle" style="font-size:.75rem;color:var(--text-muted);text-align:right;max-width:240px;">—</span>
                     </div>
                     <div class="summary-row" id="confirmNotesRow" style="display:none;">
                         <span class="summary-row-label">Notes</span>
-                        <span class="summary-row-val" id="confirmNotes" style="font-size:.75rem;color:var(--muted);text-align:right;max-width:240px;">—</span>
+                        <span class="summary-row-val" id="confirmNotes" style="font-size:.75rem;color:var(--text-muted);text-align:right;max-width:240px;">—</span>
                     </div>
                     <div class="summary-total">
                         <span class="total-label">Total Due</span>
@@ -362,14 +361,14 @@ $customerName = htmlspecialchars($_SESSION['full_name']);
 
                 <div style="margin-top:1.2rem;padding:1rem;background:rgba(201,168,76,.05);
                              border:1px solid rgba(201,168,76,.1);border-radius:6px;
-                             font-size:.75rem;color:var(--muted);line-height:1.7;">
+                             font-size:.75rem;color:var(--text-muted);line-height:1.7;">
                     ✓ You'll be redirected to our secure payment page to complete the booking.
                 </div>
             </div>
         </div>
 
         <div style="display:flex;gap:.8rem;justify-content:space-between;">
-            <button class="btn-primary" style="max-width:160px;background:var(--navy3);color:var(--muted);border:1px solid rgba(255,255,255,.08);"
+            <button class="btn-primary" style="max-width:160px;background:var(--bg-tertiary);color:var(--text-muted);border:1px solid rgba(255,255,255,.08);"
                     onclick="goStep(2)">← Back</button>
             <button class="btn-primary" style="max-width:240px;" id="btnConfirm" onclick="submitBooking()">
                 Confirm & Pay →
@@ -567,9 +566,9 @@ async function loadBsVehiclePicker() {
     const vehicles = data.vehicles || [];
 
     if (vehicles.length === 0) {
-        wrap.innerHTML = `<div style="font-size:.73rem;color:var(--muted);padding:.4rem 0">
+        wrap.innerHTML = `<div style="font-size:.73rem;color:var(--text-muted);padding:.4rem 0">
             No vehicles saved. <a href="customer/dashboard.php?section=vehicles"
-            style="color:var(--accent2);text-decoration:none">Add one →</a>
+            style="color:var(--accent);text-decoration:none">Add one →</a>
             or describe your car in the Notes field below.
         </div>`;
         return;
@@ -578,7 +577,7 @@ async function loadBsVehiclePicker() {
     const container = document.createElement('div');
     container.style.cssText = 'display:flex;flex-wrap:wrap;gap:.5rem';
 
-    const btnStyle = "font-size:.72rem;padding:.45rem .9rem;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif";
+    const btnStyle = "font-size:.72rem;padding:.45rem .9rem;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text-muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif";
 
     const noneBtn = document.createElement('button');
     noneBtn.id = 'bsvopt-none';
@@ -596,13 +595,13 @@ async function loadBsVehiclePicker() {
         btn.style.cssText = btnStyle + ';text-align:left;max-width:220px';
 
         const nameDiv = document.createElement('div');
-        nameDiv.style.cssText = 'color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+        nameDiv.style.cssText = 'color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
         nameDiv.textContent = label;
         btn.appendChild(nameDiv);
 
         if (sub) {
             const subDiv = document.createElement('div');
-            subDiv.style.cssText = 'font-size:.63rem;color:var(--muted);margin-top:.1rem';
+            subDiv.style.cssText = 'font-size:.63rem;color:var(--text-muted);margin-top:.1rem';
             subDiv.textContent = sub;
             btn.appendChild(subDiv);
         }
@@ -628,7 +627,7 @@ function highlightBsvopt(activeId) {
         const active = btn.id === activeId;
         btn.style.borderColor = active ? 'var(--accent)'           : 'rgba(255,255,255,.12)';
         btn.style.background  = active ? 'rgba(201,168,76,.08)'    : 'transparent';
-        btn.style.color       = active ? 'var(--accent2)'          : 'var(--muted)';
+        btn.style.color       = active ? 'var(--accent)'          : 'var(--text-muted)';
     });
 }
 
@@ -648,5 +647,6 @@ function hideAlerts() {
     document.getElementById('alertSuccess').style.display = 'none';
 }
 </script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

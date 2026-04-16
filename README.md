@@ -41,6 +41,8 @@ Autonova is a vehicle repair shop management system with two user roles — **Cu
 - In-app notification inbox with unread badge counter
 - Upload/remove profile photo
 - Full service history and invoice download
+- **Premium Design System**: Full support for Light and Dark modes with persistent theme memory
+- **Secure Account Management**: Change password directly from the dashboard (requires current password verification)
 
 ### Admin
 - Live overview dashboard with KPI stat cards (bookings, revenue, pending, refunds)
@@ -63,10 +65,10 @@ Autonova is a vehicle repair shop management system with two user roles — **Cu
 | Server | Apache (XAMPP) |
 | Backend | PHP 8.2 |
 | Database | MariaDB 10.4 |
-| Frontend | Vanilla JavaScript (ES2020+), Tailwind CSS (CDN) |
-| Fonts | Google Fonts — Cormorant Garamond, DM Sans |
-| Auth | PHP Sessions + bcrypt (`password_hash` / `password_verify`) |
-| Payments | Simulated gateway (`simulateGateway()`) — replace with Stripe/PayPal for production |
+| Frontend | Vanilla JavaScript (ES2020+), CSS3 with Glassmorphism, Theme Persistence |
+| Fonts | Google Fonts — Cormorant Garamond, DM Sans, Questrial |
+| Auth | PHP Sessions + bcrypt & Secure Password Change Flow |
+| Layout | Responsive, Fixed Navbar with Hero Offset for Clarity |
 
 ---
 
@@ -270,6 +272,19 @@ After running the SQL migrations, two accounts are pre-seeded:
 3. On success, a PHP session is created with `user_id`, `role`, `full_name`, `email`
 4. Customers are redirected to `frontend/customer/dashboard.php`
 5. Admins are redirected to `frontend/admin/dashboard.php`
+
+### Theme System
+
+Autonova features a premium design system with built-in theme persistence:
+- **`localStorage` Memory**: Your theme choice (Light/Dark) is saved and applied instantly across all pages.
+- **Immediate Application**: The `theme.js` engine executes before DOM ready to prevent any "light flash" when loading dark mode.
+- **Dynamic Injections**: The theme toggle button is automatically added to the UI of every authenticated page.
+
+### Secure Password Change
+
+Unlike standard forgot-password flows, Autonova includes a secure dashboard-integrated credential update:
+- **Verification**: Users must provide their **Current Password** to authorize a change.
+- **Seamless UI**: The change happens within a secure modal directly in the dashboard, so you never lose your place.
 
 ### Booking Flow
 

@@ -17,13 +17,10 @@ if (isLoggedIn()) {
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../frontend/assets/css/style.css">
     <style>
-        :root {
-            --navy:   #0d1117; --navy2: #161b27; --navy3: #1e2536;
-            --accent: #c9a84c; --accent2:#e8c97a; --muted: #8892a4;
-        }
+        
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background: var(--navy);
+            background: var(--bg-primary);
             font-family: 'DM Sans', sans-serif;
             min-height: 100vh;
             display: flex; flex-direction: column;
@@ -45,8 +42,8 @@ if (isLoggedIn()) {
 
         .card {
             position: relative; z-index: 1;
-            background: var(--navy2);
-            border: 1px solid rgba(255,255,255,.06);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px; padding: 2.5rem;
             width: 100%; max-width: 420px;
             box-shadow: 0 30px 80px rgba(0,0,0,.4);
@@ -58,20 +55,20 @@ if (isLoggedIn()) {
         }
         .step-dot {
             width: 28px; height: 28px; border-radius: 50%;
-            border: 2px solid rgba(255,255,255,.1);
+            border: 2px solid var(--border-medium);
             display: flex; align-items: center; justify-content: center;
-            font-size: .65rem; color: var(--muted);
+            font-size: .65rem; color: var(--text-muted);
             transition: all .3s; flex-shrink: 0;
         }
-        .step-dot.done   { background: var(--accent); border-color: var(--accent); color: var(--navy); }
-        .step-dot.active { border-color: var(--accent); color: var(--accent2); }
-        .step-line { flex: 1; height: 1px; background: rgba(255,255,255,.07); transition: background .3s; }
+        .step-dot.done   { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
+        .step-dot.active { border-color: var(--accent); color: var(--accent); }
+        .step-line { flex: 1; height: 1px; background: var(--border-light); transition: background .3s; }
         .step-line.done { background: rgba(201,168,76,.35); }
         .step-text {
-            font-size: .62rem; color: var(--muted); letter-spacing: .08em;
+            font-size: .62rem; color: var(--text-muted); letter-spacing: .08em;
             white-space: nowrap; transition: color .3s;
         }
-        .step-text.active { color: var(--accent2); }
+        .step-text.active { color: var(--accent); }
         .step-wrap { display: flex; flex-direction: column; align-items: center; gap: .4rem; }
 
         .brand {
@@ -85,22 +82,22 @@ if (isLoggedIn()) {
 
         .form-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem; font-weight: 300; color: #fff;
+            font-size: 1.8rem; font-weight: 300; color: var(--text-primary);
             letter-spacing: .03em; margin-bottom: .35rem;
         }
         .form-sub {
-            font-size: .75rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6;
+            font-size: .75rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;
         }
 
         .input-group { margin-bottom: 1.2rem; position: relative; }
         .input-label {
-            display: block; font-size: .63rem; color: var(--muted);
+            display: block; font-size: .63rem; color: var(--text-muted);
             letter-spacing: .2em; text-transform: uppercase; margin-bottom: .45rem;
         }
         .input-field {
-            width: 100%; background: var(--navy3);
-            border: 1px solid rgba(255,255,255,.07);
-            color: #fff; font-family: 'DM Sans', sans-serif;
+            width: 100%; background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary); font-family: 'DM Sans', sans-serif;
             font-size: .87rem; padding: .75rem 1rem;
             border-radius: 5px; outline: none;
             transition: border-color .2s, box-shadow .2s;
@@ -119,19 +116,19 @@ if (isLoggedIn()) {
             top: 50%;
             transform: translateY(-50%);
             background: none; border: none; cursor: pointer;
-            color: var(--muted); padding: 0; line-height: 1;
+            color: var(--text-muted); padding: 0; line-height: 1;
             transition: color .2s; z-index: 2;
         }
-        .eye-btn:hover { color: var(--accent2); }
+        .eye-btn:hover { color: var(--accent); }
         .eye-btn svg { width: 18px; height: 18px; display: block; }
 
-        .strength-wrap { margin-top: .4rem; height: 3px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
+        .strength-wrap { margin-top: .4rem; height: 3px; background: var(--border-subtle); border-radius: 2px; overflow: hidden; }
         .strength-bar  { height: 100%; width: 0; border-radius: 2px; transition: width .3s, background .3s; }
-        .strength-hint { font-size: .63rem; color: var(--muted); margin-top: .3rem; }
+        .strength-hint { font-size: .63rem; color: var(--text-muted); margin-top: .3rem; }
 
         .btn-primary {
-            width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: var(--navy); font-family: 'DM Sans', sans-serif;
+            width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent));
+            color: var(--bg-primary); font-family: 'DM Sans', sans-serif;
             font-weight: 500; font-size: .78rem; letter-spacing: .18em;
             text-transform: uppercase; padding: .85rem;
             border: none; border-radius: 5px; cursor: pointer;
@@ -143,19 +140,19 @@ if (isLoggedIn()) {
 
         .alert { padding: .7rem 1rem; border-radius: 5px; font-size: .78rem; margin-bottom: 1.1rem; display: none; }
         .alert-error   { background: rgba(220,53,69,.12); border: 1px solid rgba(220,53,69,.3); color: #f08080; }
-        .alert-success { background: rgba(201,168,76,.1);  border: 1px solid rgba(201,168,76,.3); color: var(--accent2); }
+        .alert-success { background: rgba(201,168,76,.1);  border: 1px solid rgba(201,168,76,.3); color: var(--accent); }
 
         .gold-line { width: 40px; height: 1px; background: linear-gradient(90deg,var(--accent),transparent); margin: 1.8rem 0; }
 
         .back-link {
             display: block; text-align: center; margin-top: 1.4rem;
-            font-size: .75rem; color: var(--muted); text-decoration: none; transition: color .2s;
+            font-size: .75rem; color: var(--text-muted); text-decoration: none; transition: color .2s;
         }
-        .back-link:hover { color: var(--accent2); }
+        .back-link:hover { color: var(--accent); }
 
         .spinner {
             display: inline-block; width: 13px; height: 13px;
-            border: 2px solid rgba(13,17,23,.3); border-top-color: var(--navy);
+            border: 2px solid rgba(13,17,23,.3); border-top-color: var(--bg-primary);
             border-radius: 50%; animation: spin .6s linear infinite;
             margin-right: .4rem; vertical-align: middle;
         }
@@ -267,10 +264,10 @@ if (isLoggedIn()) {
     <div class="step-panel" id="step3">
         <div class="success-screen" id="successScreen" style="display:block;">
             <div class="success-icon">✓</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:#fff;margin-bottom:.5rem;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--text-primary);margin-bottom:.5rem;">
                 Password updated!
             </div>
-            <div style="font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.8rem;">
+            <div style="font-size:.78rem;color:var(--text-muted);line-height:1.7;margin-bottom:1.8rem;">
                 Your password has been reset successfully.<br>
                 You can now sign in with your new password.
             </div>
@@ -458,5 +455,6 @@ document.addEventListener('keydown', e => {
     if (s2.classList.contains('active')) handleStep2();
 });
 </script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>
