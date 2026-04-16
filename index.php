@@ -805,6 +805,41 @@ if ($loggedIn) {
             margin-left: 0.5rem;
             font-weight: 500;
         }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .btn-nav-login {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .btn-nav-login:hover {
+            color: var(--accent);
+        }
+        .btn-nav-cta {
+            font-size: 0.75rem;
+            color: #0d1117;
+            background: var(--accent);
+            padding: 0.62rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: 1px solid var(--accent);
+        }
+        .btn-nav-cta:hover {
+            background: transparent;
+            color: var(--accent);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>

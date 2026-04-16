@@ -163,6 +163,46 @@ $avatar  = htmlspecialchars($_dbRow['profile_picture'] ?? '');
     .data-table td {
         vertical-align: middle;
     }
+
+    /* Standard Button Styles */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.58rem 1.1rem;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        font-family: var(--font-body);
+    }
+    .btn-outline {
+        background: none;
+        border-color: var(--border-subtle);
+        color: var(--text-secondary);
+    }
+    .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-primary);
+        border-color: var(--border-light);
+    }
+    .btn-gold {
+        background: var(--accent);
+        color: #0d1117;
+        border-color: var(--accent);
+        font-weight: 600;
+    }
+    .btn-gold:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(201, 168, 76, 0.2);
+    }
     </style>
 </head>
 <body>
@@ -218,8 +258,8 @@ $avatar  = htmlspecialchars($_dbRow['profile_picture'] ?? '');
       <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span> Notifications
       <span id="notifBadge" style="display:none;margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:#e74c3c;color:var(--text-primary);font-size:.58rem;font-weight:700;align-items:center;justify-content:center;padding:0 4px"></span>
     </div>
-    <div class="nav-item" onclick="nav('profile',this)">
-      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span> My Profile
+    <div class="nav-item" onclick="nav('settings',this)">
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></span> Settings
     </div>
   </nav>
   <div class="s-foot">
@@ -237,7 +277,7 @@ $avatar  = htmlspecialchars($_dbRow['profile_picture'] ?? '');
         <div class="tb-sub" id="tbSub"></div>
       </div>
     </div>
-    <div style="display:flex;gap:.6rem">
+    <div style="display:flex;gap:1.2rem">
       <button class="btn btn-outline" onclick="nav('browse',null)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         Browse Services
@@ -339,7 +379,7 @@ function nav(section, el) {
   });
   const titles = {overview:'Overview',browse:'Browse Services',book:'Book Appointment',
                   bookings:'My Bookings',track:'Track Progress',payments:'Payments',
-                  vehicles:'My Vehicles',notifications:'Notifications',profile:'My Profile'};
+                  vehicles:'My Vehicles',notifications:'Notifications',settings:'Settings'};
   document.getElementById('tbTitle').textContent = titles[section] || section;
   document.getElementById('content').innerHTML =
     `<div style="text-align:center;padding:3rem;color:var(--text-muted);font-size:.8rem">Loading...</div>`;
@@ -350,7 +390,7 @@ function nav(section, el) {
     payments:renderPayments,
     vehicles:renderVehicles,
     notifications:renderNotifications,
-    profile:renderProfile}[section] || (()=>{}))();
+    settings:renderSettings}[section] || (()=>{}))();
 }
 
 async function renderOverview() {
@@ -1242,10 +1282,17 @@ async function doChangePassword() {
   }
 }
 
-function renderProfile() {
+async function renderSettings() {
   document.getElementById('content').innerHTML = `
-  <div class="section-inner" style="max-width:520px">
+  <div class="section-inner" style="max-width:680px">
     <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden">
+      
+      <div style="padding:1.4rem 1.8rem;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;background:var(--bg-elevated)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary)">
+          Account Settings
+        </div>
+        <div style="font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase">Customer</div>
+      </div>
 
       <div class="profile-head" style="background:var(--bg-primary);padding:2rem 1.8rem;text-align:center;border-bottom:1px solid var(--border-subtle);position:relative;">
 
@@ -1280,39 +1327,49 @@ function renderProfile() {
         <div style="font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-top:.2rem">Customer</div>
       </div>
 
-      <div style="padding:1.5rem;display:flex;flex-direction:column;gap:.9rem">
+      <div style="padding:1.8rem;display:flex;flex-direction:column;gap:1.5rem">
         <div id="profileAlert" style="display:none;padding:.7rem 1rem;border-radius:6px;font-size:.78rem"></div>
 
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <label style="font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase">Full Name</label>
-          <input id="profileName" class="inp" type="text" value="<?= $name ?>" placeholder="Your full name">
-        </div>
+        <!-- Section: Personal Information -->
+        <div>
+          <div style="font-size:.68rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;font-weight:500">Personal Information</div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Full Name</label>
+              <input id="profileName" class="inp" type="text" value="<?= $name ?>" placeholder="Your full name">
+            </div>
 
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <label style="font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase">Email Address</label>
-          <input class="inp" type="email" value="<?= $email ?>" disabled
-                 style="opacity:.5;cursor:not-allowed" title="Email cannot be changed">
-          <div style="font-size:.62rem;color:var(--text-muted)">Email address cannot be changed. <a href="../contact.php" style="color:var(--accent)">Contact support</a> if needed.</div>
-        </div>
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Email Address</label>
+              <input class="inp" type="email" value="<?= $email ?>" disabled style="opacity:.5;cursor:not-allowed">
+              <div style="font-size:.62rem;color:var(--text-muted)">Email address cannot be changed.</div>
+            </div>
 
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <label style="font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase">Phone Number</label>
-          <input id="profilePhone" class="inp" type="tel" value="<?= $phone ?>" placeholder="+961 xx xxx xxx">
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:.3rem">
-          <label style="font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase">Password</label>
-          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-tertiary);border:1px solid var(--border-light);border-radius:5px;padding:.72rem .95rem">
-            <span style="font-size:.87rem;color:var(--text-muted)">••••••••••••</span>
-            <button onclick="openChangePasswordModal()" style="font-size:.7rem;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:none">Change Password →</button>
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Phone Number</label>
+              <input id="profilePhone" class="inp" type="tel" value="<?= $phone ?>" placeholder="+961 xx xxx xxx">
+            </div>
+            
+            <button onclick="saveProfile()"
+                    style="margin-top:.4rem;background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.85rem;border:none;border-radius:6px;cursor:pointer;transition:opacity .2s;width:max-content"
+                    id="profileSaveBtn">
+              Save Profile
+            </button>
           </div>
         </div>
 
-        <button onclick="saveProfile()"
-                style="margin-top:.4rem;background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.9rem;border:none;border-radius:6px;cursor:pointer;transition:opacity .2s"
-                id="profileSaveBtn">
-          Save Changes
-        </button>
+        <!-- Section: Security -->
+        <div style="padding-top:1.5rem;border-top:1px solid var(--border-subtle)">
+          <div style="font-size:.68rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;font-weight:500">Security & Password</div>
+          <div style="display:flex;flex-direction:column;gap:.3rem">
+            <label class="lbl">Password</label>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:6px;padding:.72rem .95rem">
+              <span style="font-size:.87rem;color:var(--text-muted)">••••••••••••</span>
+              <button onclick="openChangePasswordModal()" style="font-size:.7rem;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:none">Change Password →</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>`;

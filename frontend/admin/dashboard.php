@@ -3,8 +3,13 @@ require_once __DIR__ . '/../../backend/config.php';
 if (!isLoggedIn()) redirect('frontend/login.php');
 if (!isAdmin())    redirect('frontend/customer/dashboard.php');
 
+$userId   = (int)$_SESSION['user_id'];
 $name     = htmlspecialchars($_SESSION['full_name']);
 $initials = strtoupper(substr($name, 0, 1));
+
+$_dbUser = getDB()->prepare('SELECT phone FROM users WHERE user_id = ? LIMIT 1');
+$_dbUser->execute([$userId]);
+$phone = htmlspecialchars($_dbUser->fetchColumn() ?: '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -190,6 +195,10 @@ $initials = strtoupper(substr($name, 0, 1));
       <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span> Reviews
       <span id="pendingRevBadge" style="margin-left:auto;background:var(--accent);color:var(--bg-primary);font-size:.58rem;font-weight:700;padding:.1rem .4rem;border-radius:10px;display:none">0</span>
     </div>
+    <div class="nav-section">Account</div>
+    <div class="nav-item" id="ni-settings" onclick="nav('settings',this)">
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></span> Settings
+    </div>
   </nav>
   <div class="s-foot">
     <a href="../../index.php" class="btn-home">🏠 Main Page</a>
@@ -263,14 +272,15 @@ function nav(section, el) {
   const t = {overview:'Dashboard',bookings:'Manage Bookings',customers:'Manage Customers',
     services:'Manage Services',pricing:'Set Service Pricing',payments:'Payments',
     reports:'Generate Reports',logs:'Monitor Activities',broadcast:'Send Notification',
-    staff:'Staff & Technicians',reviews:'Customer Reviews'};
+    staff:'Staff & Technicians',reviews:'Customer Reviews',settings:'Account Settings'};
   document.getElementById('tbTitle').textContent = t[section]||section;
   document.getElementById('content').innerHTML =
     '<div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:.78rem"><span class="spinner"></span> Loading...</div>';
   ({overview:renderOverview,bookings:renderBookings,customers:renderCustomers,
     services:renderServices,pricing:renderPricing,payments:renderPayments,
     reports:renderReports,logs:renderLogs,
-    broadcast:renderBroadcast,staff:renderStaff,reviews:renderReviews}[section]||function(){})();
+    broadcast:renderBroadcast,staff:renderStaff,reviews:renderReviews,
+    settings:renderSettings}[section]||function(){})();
 }
 
 async function renderOverview() {
@@ -1355,6 +1365,158 @@ window.reviewAction = async function(id, action) {
   if (d.success) { cache={}; renderReviews(); }
 };
 
+async function renderSettings() {
+  document.getElementById('content').innerHTML = `
+  <div class="section-inner" style="max-width:680px">
+    <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden">
+      
+      <div style="padding:1.4rem 1.8rem;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;background:var(--bg-elevated)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary)">
+          Account Settings
+        </div>
+        <div style="font-size:.62rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase">Administrator</div>
+      </div>
+
+      <div style="padding:1.8rem;display:flex;flex-direction:column;gap:1.5rem">
+        <div id="profileAlert" style="display:none;padding:.7rem 1rem;border-radius:6px;font-size:.78rem"></div>
+
+        <!-- Section: Personal Information -->
+        <div>
+          <div style="font-size:.68rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;font-weight:500">Personal Information</div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Full Name</label>
+              <input id="profileName" class="inp" type="text" value="<?= $name ?>" placeholder="Your full name">
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Email Address</label>
+              <input class="inp" type="email" value="<?= $_SESSION['email'] ?>" disabled style="opacity:.5;cursor:not-allowed">
+              <div style="font-size:.62rem;color:var(--text-muted)">Email address cannot be changed.</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:.3rem">
+              <label class="lbl">Phone Number</label>
+              <input id="profilePhone" class="inp" type="tel" value="<?= $phone ?>" placeholder="+961 xx xxx xxx">
+            </div>
+            
+            <button onclick="saveProfile()"
+                    style="margin-top:.4rem;background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.85rem;border:none;border-radius:6px;cursor:pointer;transition:opacity .2s;width:max-content"
+                    id="profileSaveBtn">
+              Save Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Security -->
+        <div style="padding-top:1.5rem;border-top:1px solid var(--border-subtle)">
+          <div style="font-size:.68rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;font-weight:500">Security & Password</div>
+          <div style="display:flex;flex-direction:column;gap:.3rem">
+            <label class="lbl">Password</label>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:6px;padding:.72rem .95rem">
+              <span style="font-size:.87rem;color:var(--text-muted)">••••••••••••</span>
+              <button onclick="openChangePasswordModal()" style="font-size:.7rem;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:none">Change Password →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>`;
+}
+
+async function saveProfile() {
+  const name  = document.getElementById('profileName').value.trim();
+  const phone = document.getElementById('profilePhone').value.trim();
+  const btn   = document.getElementById('profileSaveBtn');
+  const alert = document.getElementById('profileAlert');
+
+  if (!name) {
+    alert.textContent = 'Full name cannot be empty.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const fd = new FormData();
+  fd.append('action', 'update_profile');
+  fd.append('full_name', name);
+  fd.append('phone', phone);
+
+  const d = await api('../../backend/auth.php', {method:'POST', body:fd});
+
+  if (d.success) {
+    alert.textContent = '✓ Profile updated successfully.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#2ecc71';
+    document.querySelector('.u-name').textContent = name;
+    setTimeout(() => alert.style.display = 'none', 3000);
+  } else {
+    alert.textContent = d.message || 'Failed to update. Please try again.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Save Profile';
+}
+
+function openChangePasswordModal() {
+  const body = `
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div id="cpAlert" style="display:none;padding:.7rem 1rem;border-radius:6px;font-size:.78rem"></div>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        <label class="lbl">Current Password</label>
+        <input id="cpCurrent" class="inp" type="password" placeholder="Enter your current password">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        <label class="lbl">New Password</label>
+        <input id="cpNew" class="inp" type="password" placeholder="Min 8 characters">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        <label class="lbl">Confirm New Password</label>
+        <input id="cpConfirm" class="inp" type="password" placeholder="Repeat new password">
+      </div>
+    </div>
+  `;
+  openModal('Change Password', body, [
+    { label: 'Cancel', cls: 'btn-outline', fn: 'closeModal()' },
+    { label: 'Update Password', cls: 'btn-gold', fn: 'doChangePassword()' }
+  ]);
+}
+
+async function doChangePassword() {
+  const cur = document.getElementById('cpCurrent').value;
+  const n1  = document.getElementById('cpNew').value;
+  const n2  = document.getElementById('cpConfirm').value;
+  const alert = document.getElementById('cpAlert');
+
+  if (!cur || !n1 || !n2) {
+    alert.textContent = 'Please fill in all fields.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
+    return;
+  }
+  if (n1 !== n2) {
+    alert.textContent = 'New passwords do not match.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append('action', 'change_password');
+  fd.append('current_password', cur);
+  fd.append('new_password', n1);
+  fd.append('confirm_password', n2);
+
+  const d = await api('../../backend/auth.php', { method: 'POST', body: fd });
+  if (d.success) {
+    toast('Password changed successfully!', 'success');
+    closeModal();
+  } else {
+    alert.textContent = d.message || 'Failed to change password.';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
+  }
+}
 
 </script>
 <script src="../assets/js/theme.js"></script>
