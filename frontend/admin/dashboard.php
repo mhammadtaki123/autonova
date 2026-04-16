@@ -95,25 +95,43 @@ $initials = strtoupper(substr($name, 0, 1));
     @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .main { margin-left: 0; } .menu-toggle { display: block; } }
 
     /* Grid fixes */
-    .services-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-        gap: 1.2rem; 
-        align-items: start; /* Prevents vertical stretching */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; align-items: start; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.5rem; align-items: start; }
+
+    /* Form Shorthands & Theme Fixes */
+    .lbl { display: block; font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; font-weight: 500; }
+    .inp, .sel, .txtarea { 
+        width: 100%; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); 
+        color: var(--text-primary); font-family: var(--font-body); font-size: 0.82rem; 
+        padding: 0.65rem 0.9rem; border-radius: 6px; outline: none; transition: all 0.2s; 
     }
-    .stats-grid { 
-        display: grid; 
-        grid-template-columns: repeat(4, 1fr); 
-        gap: 1.2rem; 
-        margin-bottom: 1.5rem; 
-        align-items: start;
-    }
-    .data-table tr { 
-        height: auto !important; /* Forces rows to not stretch */
-    }
-    .data-table td {
-        vertical-align: middle;
-    }
+    .inp:focus, .sel:focus, .txtarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+    .sel { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238892a4' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: calc(100% - 0.9rem) center; padding-right: 2.5rem; }
+    
+    .data-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .data-table th { padding: 0.85rem 1.1rem; font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border-subtle); text-align: left; background: var(--bg-secondary); position: sticky; top: 0; z-index: 10; }
+    .data-table td { padding: 1.1rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.78rem; color: var(--text-secondary); vertical-align: middle; }
+    .data-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    [data-theme="light"] .data-table tr:hover td { background: rgba(0, 0, 0, 0.02); }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Modal Borders */
+    .modal { border-color: var(--border-light); box-shadow: var(--shadow-premium); }
+    .modal-head { border-bottom-color: var(--border-subtle); }
+    .modal-foot { border-top-color: var(--border-subtle); }
+
+    /* Badge Enhancements */
+    .badge-active { background: rgba(34, 197, 94, 0.1); color: var(--success); }
+    .badge-inactive { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+    .badge-approved { background: rgba(34, 197, 94, 0.1); color: var(--success); }
+    .badge-rejected { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+    [data-theme="light"] .badge-active { background: #d1fae5; color: #065f46; }
+    [data-theme="light"] .badge-inactive { background: #fee2e2; color: #991b1b; }
+    [data-theme="light"] .badge-approved { background: #d1fae5; color: #065f46; }
+    [data-theme="light"] .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+    .empty-state { padding: 3rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .empty-icon { font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.5; }
     </style>
 </head>
 <body>
@@ -133,43 +151,43 @@ $initials = strtoupper(substr($name, 0, 1));
   <nav class="s-nav">
     <div class="nav-section">Overview</div>
     <div class="nav-item active" id="ni-overview" onclick="nav('overview',this)">
-      <span class="ni">⊞</span> Dashboard
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span> Dashboard
     </div>
     <div class="nav-section">Bookings</div>
     <div class="nav-item" id="ni-bookings" onclick="nav('bookings',this)">
-      <span class="ni">📋</span> Manage Bookings
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> Manage Bookings
       <span class="badge-dot" id="pendingBadge" style="display:none">0</span>
     </div>
     <div class="nav-section">Management</div>
     <div class="nav-item" id="ni-customers" onclick="nav('customers',this)">
-      <span class="ni">👥</span> Manage Customers
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Manage Customers
     </div>
     <div class="nav-item" id="ni-services" onclick="nav('services',this)">
-      <span class="ni">🔧</span> Manage Services
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span> Manage Services
     </div>
     <div class="nav-item" id="ni-pricing" onclick="nav('pricing',this)">
-      <span class="ni">💰</span> Set Service Pricing
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span> Set Service Pricing
     </div>
     <div class="nav-section">Finance</div>
     <div class="nav-item" id="ni-payments" onclick="nav('payments',this)">
-      <span class="ni">💳</span> Payments
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></span> Payments
       <span id="refundBadge" style="margin-left:auto;background:#e67e22;color:var(--text-primary);font-size:.58rem;font-weight:700;padding:.1rem .4rem;border-radius:10px;display:none">0</span>
     </div>
     <div class="nav-item" id="ni-reports" onclick="nav('reports',this)">
-      <span class="ni">📊</span> Generate Reports
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span> Generate Reports
     </div>
     <div class="nav-section">Security</div>
     <div class="nav-item" id="ni-logs" onclick="nav('logs',this)">
-      <span class="ni">🔍</span> Monitor Activities
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span> Monitor Activities
     </div>
     <div class="nav-item" id="ni-broadcast" onclick="nav('broadcast',this)">
-      <span class="ni">📢</span> Send Notification
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span> Send Notification
     </div>
     <div class="nav-item" id="ni-staff" onclick="nav('staff',this)">
-      <span class="ni">👷</span> Staff / Technicians
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Staff / Technicians
     </div>
     <div class="nav-item" id="ni-reviews" onclick="nav('reviews',this)">
-      <span class="ni">⭐</span> Reviews
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span> Reviews
       <span id="pendingRevBadge" style="margin-left:auto;background:var(--accent);color:var(--bg-primary);font-size:.58rem;font-weight:700;padding:.1rem .4rem;border-radius:10px;display:none">0</span>
     </div>
   </nav>
@@ -277,25 +295,28 @@ async function renderOverview() {
       <div class="stat-card gold"><div class="stat-label">Total Bookings</div>
         <div class="stat-value">${bs.length}</div>
         <div class="stat-sub">${statusCounts.pending||0} pending</div>
-        <div class="stat-icon">📋</div></div>
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div></div>
       <div class="stat-card green"><div class="stat-label">Total Revenue</div>
         <div class="stat-value">$${revenue.toFixed(0)}</div>
         <div class="stat-sub">Successful payments</div>
-        <div class="stat-icon">💰</div></div>
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div></div>
       <div class="stat-card blue"><div class="stat-label">Customers</div>
         <div class="stat-value">${s.total_customers||'—'}</div>
         <div class="stat-sub">Registered users</div>
-        <div class="stat-icon">👥</div></div>
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div></div>
       <div class="stat-card red"><div class="stat-label">In Progress</div>
         <div class="stat-value">${statusCounts.in_progress||0}</div>
         <div class="stat-sub">Active repairs</div>
-        <div class="stat-icon">🔧</div></div>
+        <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div></div>
     </div>
     <div class="two-col">
       <div class="table-container" >
         <div class="table-header">
           <div class="table-title">Recent Bookings</div>
-          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)">View All</button>
+          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            View All
+          </button>
         </div>
         <table class="data-table"><thead><tr><th>Customer</th><th>Service</th><th>Date</th><th>Status</th><th></th></tr></thead>
         <tbody>${recent.map(b=>`
@@ -304,7 +325,7 @@ async function renderOverview() {
             <td style="font-size:.73rem">${escHtml(b.service_name||'—')}</td>
             <td style="color:var(--text-muted);font-size:.7rem">${escHtml(b.booking_date||'—')}</td>
             <td>${badgeHtml(b.status)}</td>
-            <td><button class="btn btn-outline btn-sm" onclick="openBookingDetail(${b.booking_id})">Manage</button></td>
+            <td><button class="btn btn-outline btn-sm" onclick="openBookingDetail(${b.booking_id})"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Manage</button></td>
           </tr>`).join('')}
         </tbody></table>
       </div>
@@ -329,10 +350,10 @@ async function renderOverview() {
         ${(statusCounts.pending||0) > 0 ? `
         <div style="background:rgba(241,196,15,.06);border:1px solid rgba(241,196,15,.2);border-radius:6px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between">
           <div>
-            <div style="font-size:.78rem;color:#f1c40f">⚠ ${statusCounts.pending} booking${statusCounts.pending>1?'s':''} awaiting approval</div>
+            <div style="font-size:.78rem;color:var(--warning)">⚠ ${statusCounts.pending} booking${statusCounts.pending>1?'s':''} awaiting approval</div>
             <div style="font-size:.67rem;color:var(--text-muted);margin-top:.2rem">Review and approve or cancel.</div>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)" style="border-color:rgba(241,196,15,.3);color:#f1c40f">Review</button>
+          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)" style="border-color:rgba(241,196,15,.3);color:#f1c40f"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Review</button>
         </div>` : ''}
       </div>
     </div>
@@ -378,11 +399,11 @@ function renderBkRows(list) {
     <td>${badgeHtml(b.status)}</td>
     <td>${badgeHtml(b.payment_status||'pending')}</td>
     <td style="display:flex;gap:.3rem;flex-wrap:wrap">
-      <button class="btn btn-outline btn-sm" onclick="openBookingDetail(${b.booking_id})">Detail</button>
-      ${b.status==='pending' ? `<button class="btn btn-success btn-sm" onclick="updateBkStatus(${b.booking_id},'confirmed')">Approve</button>` : ''}
-      ${['pending','confirmed'].includes(b.status) ? `<button class="btn btn-danger btn-sm" onclick="updateBkStatus(${b.booking_id},'cancelled')">Cancel</button>` : ''}
-      ${b.status==='confirmed' ? `<button class="btn btn-blue btn-sm" onclick="updateBkStatus(${b.booking_id},'in_progress')">Start</button>` : ''}
-      ${b.status==='in_progress' ? `<button class="btn btn-gold btn-sm" onclick="updateBkStatus(${b.booking_id},'completed')">Complete</button>` : ''}
+      <button class="btn btn-outline btn-sm" onclick="openBookingDetail(${b.booking_id})"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Detail</button>
+      ${b.status==='pending' ? `<button class="btn btn-success btn-sm" onclick="updateBkStatus(${b.booking_id},'confirmed')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Approve</button>` : ''}
+      ${['pending','confirmed'].includes(b.status) ? `<button class="btn btn-danger btn-sm" onclick="updateBkStatus(${b.booking_id},'cancelled')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Cancel</button>` : ''}
+      ${b.status==='confirmed' ? `<button class="btn btn-blue btn-sm" onclick="updateBkStatus(${b.booking_id},'in_progress')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Start</button>` : ''}
+      ${b.status==='in_progress' ? `<button class="btn btn-gold btn-sm" onclick="updateBkStatus(${b.booking_id},'completed')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Complete</button>` : ''}
     </td>
   </tr>`).join('');
 }
@@ -695,7 +716,7 @@ async function renderPricing() {
       </div>
       <div style="padding:1.3rem">
         ${services.map(s => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--border-subtle)">
           <div>
             <div style="font-size:.85rem;color:var(--text-primary)">${s.name}</div>
             <div style="font-size:.67rem;color:var(--text-muted)">${s.duration_min} min · ${s.is_available==1?'Active':'Inactive'}</div>
@@ -734,14 +755,14 @@ async function renderPayments() {
   <div class="section-inner">
     <div class="stats-grid">
       <div class="stat-card green"><div class="stat-label">Revenue</div>
-        <div class="stat-value">$${rev.toFixed(0)}</div><div class="stat-icon">💰</div></div>
+        <div class="stat-value">$${rev.toFixed(0)}</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div></div>
       <div class="stat-card gold"><div class="stat-label">Transactions</div>
-        <div class="stat-value">${ps.filter(p=>p.payment_status==='successful').length}</div><div class="stat-icon">✓</div></div>
+        <div class="stat-value">${ps.filter(p=>p.payment_status==='successful').length}</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
       <div class="stat-card red"><div class="stat-label">Failed</div>
-        <div class="stat-value">${failed}</div><div class="stat-icon">✗</div></div>
+        <div class="stat-value">${failed}</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div></div>
       <div class="stat-card blue"><div class="stat-label">Refunded</div>
-        <div class="stat-value">$${refunded.toFixed(0)}</div><div class="stat-icon">↩</div></div>
-      ${refundRequested > 0 ? `<div class="stat-card" style="border-color:rgba(230,126,34,.3);background:rgba(230,126,34,.05)"><div class="stat-label" style="color:#e67e22">Refund Requests</div><div class="stat-value" style="color:#e67e22">${refundRequested}</div><div class="stat-icon">⏳</div></div>` : ''}
+        <div class="stat-value">$${refunded.toFixed(0)}</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"></path><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4a2 2 0 1 0 0-4h-3a2 2 0 1 1 0-4h2"></path><polyline points="9 11 12 14 15 11"></polyline></svg></div></div>
+      ${refundRequested > 0 ? `<div class="stat-card" style="border-color:rgba(230,126,34,.3);background:rgba(230,126,34,.05)"><div class="stat-label" style="color:#e67e22">Refund Requests</div><div class="stat-value" style="color:#e67e22">${refundRequested}</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div>` : ''}
     </div>
     <div class="table-container">
       <div class="table-header">
@@ -812,7 +833,7 @@ async function renderReports() {
               </div>`;
             }).join('')}
           </div>
-          <table style="margin-top:1.5rem"><thead><tr><th>Month</th><th>Revenue</th><th>Txns</th><th>Failed</th></tr></thead>
+          <table class="data-table" style="margin-top:1.5rem"><thead><tr><th>Month</th><th>Revenue</th><th>Txns</th><th>Failed</th></tr></thead>
           <tbody>${monthly.map(m=>`
           <tr>
             <td style="color:var(--text-primary)">${m.month}</td>
@@ -1003,7 +1024,7 @@ async function sendBroadcast() {
 
   if (!title || !msg) {
     alert.textContent = 'Title and message are required.';
-    alert.style.cssText = 'display:block;margin-bottom:1rem;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+  alert.style.cssText = `display:block;margin-bottom:1rem;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid ${d.success?'var(--success)':'var(--danger)'};color:${d.success?'var(--success)':'var(--danger)'}`;
     return;
   }
   btn.disabled = true; btn.textContent = 'Sending…';
@@ -1019,7 +1040,10 @@ async function sendBroadcast() {
   btn.disabled = false; btn.textContent = '📢 Send Notification';
 
   alert.textContent = d.message || (d.success ? 'Sent!' : 'Failed.');
-  alert.style.cssText = `display:block;margin-bottom:1rem;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:${d.success?'rgba(46,204,113,.1)':'rgba(231,76,60,.1)'};border:1px solid ${d.success?'rgba(46,204,113,.3)':'rgba(231,76,60,.3)'};color:${d.success?'#2ecc71':'#f08080'}`;
+  const alertBg = d.success ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)';
+  const alertBorder = d.success ? 'var(--success)' : 'var(--danger)';
+  const alertColor = d.success ? 'var(--success)' : 'var(--danger)';
+  alert.style.cssText = `display:block;margin-bottom:1rem;padding:.7rem 1rem;border-radius:6px;font-size:0.78rem;background:${alertBg};border:1px solid ${alertBorder};color:${alertColor}`;
 
   if (d.success) {
     document.getElementById('broadTitle').value = '';
@@ -1036,7 +1060,7 @@ async function showCustomerDetail(userId) {
     drawer.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:flex-end';
     drawer.innerHTML = `
       <div onclick="closeCustDrawer()" style="position:absolute;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px)"></div>
-      <div id="custDrawerPanel" style="position:relative;width:min(520px,95vw);height:100vh;background:#161b27;border-left:1px solid var(--border-light);overflow-y:auto;transform:translateX(100%);transition:transform .3s ease">
+      <div id="custDrawerPanel" style="position:relative;width:min(520px,95vw);height:100vh;background:var(--bg-secondary);border-left:1px solid var(--border-light);overflow-y:auto;transform:translateX(100%);transition:transform .3s ease">
         <div id="custDrawerContent" style="padding:1.8rem"></div>
       </div>`;
     document.body.appendChild(drawer);

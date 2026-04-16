@@ -39,103 +39,110 @@ $initials = strtoupper(substr($name, 0, 1));
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Service History — Autonova</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../frontend/assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 <style>
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--text-secondary);min-height:100vh}
-nav{background:var(--bg-secondary);border-bottom:1px solid var(--border-subtle);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
-.brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--text-primary);letter-spacing:.1em;text-decoration:none}
-.brand span{color:var(--accent)}
-.nav-right{display:flex;align-items:center;gap:.8rem}
-.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .2s}
-.btn-outline{border:1px solid var(--border-medium);color:var(--text-muted);background:transparent}
-.btn-outline:hover{border-color:rgba(201,168,76,.3);color:var(--accent)}
-.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent));color:#0d1117}
-.btn-gold:hover{opacity:.88}
-.page{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 4rem}
-.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text-primary);margin-bottom:.25rem}
-.page-sub{font-size:.75rem;color:var(--text-muted);margin-bottom:2rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
-.stat{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.2rem 1.4rem}
-.stat-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--text-primary);line-height:1}
-.stat-val.gold{color:var(--accent)}
-.stat-lbl{font-size:.6rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.35rem}
-.filter-bar{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;flex-wrap:wrap}
-.filter-select{background:var(--bg-secondary);border:1px solid var(--border-light);color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;cursor:pointer}
-.filter-select:focus{border-color:rgba(201,168,76,.4)}
-.search-inp{background:var(--bg-secondary);border:1px solid var(--border-light);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.55rem .9rem;border-radius:6px;outline:none;width:200px}
-.search-inp:focus{border-color:rgba(201,168,76,.4)}
-.search-inp::placeholder{color:#3d4657}
-.table-container{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden}
-table{width:100%;border-collapse:collapse}
-th{font-size:.58rem;color:var(--text-muted);letter-spacing:.18em;text-transform:uppercase;padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--border-subtle);white-space:nowrap}
-td{padding:.9rem 1.1rem;font-size:.82rem;border-bottom:1px solid var(--border-subtle);vertical-align:top}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:rgba(255,255,255,.015)}
-.badge{display:inline-block;padding:.25rem .65rem;border-radius:20px;font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:capitalize}
-.badge-pending{background:rgba(243,156,18,.1);color:#f39c12}
-.badge-confirmed{background:rgba(59,130,246,.1);color:#93c5fd}
-.badge-in_progress{background:rgba(147,51,234,.1);color:#c4b5fd}
-.badge-completed{background:rgba(46,204,113,.1);color:#2ecc71}
-.badge-cancelled{background:rgba(231,76,60,.1);color:#e74c3c}
-.badge-successful{background:rgba(46,204,113,.1);color:#2ecc71}
-.badge-failed{background:rgba(231,76,60,.1);color:#e74c3c}
-.badge-refunded{background:rgba(155,89,182,.1);color:#bb8fce}
-.svc-name{color:var(--text-primary);font-weight:400}
-.svc-date{font-size:.7rem;color:var(--text-muted);margin-top:.15rem}
-.amount{color:var(--accent)}
-.empty{text-align:center;padding:4rem 2rem;color:var(--text-muted);font-size:.85rem}
-.bar-chart{display:flex;flex-direction:column;gap:.5rem;margin-top:1.2rem}
-.bar-row{display:flex;align-items:center;gap:.7rem}
-.bar-label{font-size:.72rem;color:var(--text-muted);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{flex:1;height:7px;background:var(--border-subtle);border-radius:4px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent));border-radius:4px;transition:width .6s ease}
-.bar-count{font-size:.7rem;color:var(--text-muted);width:20px;text-align:right;flex-shrink:0}
-.section-card{background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;padding:1.4rem 1.5rem;margin-bottom:1.2rem}
-.section-card-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--text-primary);margin-bottom:.3rem}
-.section-card-sub{font-size:.68rem;color:var(--text-muted);margin-bottom:1rem}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-primary); font-family: 'DM Sans', sans-serif; color: var(--text-secondary); min-height: 100vh; padding-top: 100px; }
+
+.topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    padding: 1.2rem 3rem; display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--text-primary); letter-spacing: 0.12em; }
+.nav-brand span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
+.page-header { margin-bottom: 2.5rem; }
+.page-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--text-primary); line-height: 1.1; margin-bottom: 0.5rem; }
+.page-sub { font-size: 0.85rem; color: var(--text-muted); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+.stat-card { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.stat-val { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--text-primary); line-height: 1; margin-bottom: 0.4rem; }
+.stat-lbl { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.filter-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; background: var(--bg-secondary); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); }
+.filter-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.filter-label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.filter-select, .search-inp { background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 0.82rem; padding: 0.6rem 1rem; border-radius: 8px; outline: none; transition: border-color 0.2s; }
+.filter-select:focus, .search-inp:focus { border-color: var(--accent); }
+
+.table-wrap { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; padding: 1.2rem; text-align: left; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-subtle); }
+td { padding: 1.2rem; font-size: 0.85rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-tertiary); }
+
+.svc-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.svc-main { color: var(--text-primary); font-weight: 500; font-size: 0.95rem; }
+.svc-meta { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+.amount-val { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--accent); font-weight: 500; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; }
+.btn-outline { border: 1px solid var(--border-medium); color: var(--text-secondary); background: transparent; }
+.btn-outline:hover { background: var(--bg-tertiary); border-color: var(--accent); color: var(--accent); }
+.btn-gold { background: var(--accent); color: var(--text-inverse); }
+.btn-gold:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
+.chart-card { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.bar-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.bar-label { font-size: 0.8rem; color: var(--text-secondary); width: 180px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { flex: 1; height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.bar-count { font-size: 0.75rem; color: var(--text-muted); width: 30px; text-align: right; }
+
+@media(max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { display: none; } }
+@media(max-width: 600px) { .stats-grid { grid-template-columns: 1fr; } .filter-bar { flex-direction: column; align-items: stretch; } .topnav { padding: 1rem 1.5rem; } .nav-brand { font-size: 1.3rem; } }
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.filter-bar{flex-direction:column;align-items:stretch}.search-inp{width:100%}th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="dashboard.php" class="brand">AUTO<span>NOVA</span></a>
+<nav class="topnav">
+  <a href="dashboard.php" class="nav-brand">AUTO<span>NOVA</span></a>
   <div class="nav-right">
-    <a href="dashboard.php" class="btn btn-outline">← Dashboard</a>
-    <a href="dashboard.php?section=book" class="btn btn-gold">+ Book Service</a>
+    <a href="dashboard.php" class="btn btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Dashboard</a>
+    <a href="dashboard.php?section=book" class="btn btn-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Book Service</a>
   </div>
 </nav>
 
 <div class="page">
-  <h1 class="page-title">Service History</h1>
-  <p class="page-sub">Your complete record of services booked with Autonova.</p>
+  <header class="page-header">
+    <h1 class="page-title">Service History</h1>
+    <p class="page-sub">Your complete record of services booked with Autonova.</p>
+  </header>
 
-  <div class="stats">
-    <div class="stat">
+  <div class="stats-grid">
+    <div class="stat-card">
       <div class="stat-val"><?= $total ?></div>
       <div class="stat-lbl">Total Bookings</div>
     </div>
-    <div class="stat">
+    <div class="stat-card">
       <div class="stat-val" style="color:var(--success)"><?= $completed ?></div>
       <div class="stat-lbl">Completed</div>
     </div>
-    <div class="stat">
-      <div class="stat-val gold">$<?= number_format($spent, 0) ?></div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--accent)">$<?= number_format($spent, 0) ?></div>
       <div class="stat-lbl">Total Spent</div>
     </div>
-    <div class="stat">
-      <div class="stat-val" style="font-size:1.1rem;padding-top:.45rem"><?= htmlspecialchars($topService) ?></div>
+    <div class="stat-card">
+      <div class="stat-val" style="font-size:1.2rem;margin-top:0.5rem"><?= htmlspecialchars($topService) ?></div>
       <div class="stat-lbl">Top Service</div>
     </div>
   </div>
 
   <?php if (!empty($services) && count($services) > 1): ?>
-  <div class="section-card" style="margin-bottom:1.5rem">
-    <div class="section-card-title">Services Breakdown</div>
-    <div class="section-card-sub">How many times you've booked each service</div>
+  <div class="chart-card">
+    <h3 class="section-card-title">Services Breakdown</h3>
+    <p class="section-card-sub">Distribution of your most common service types</p>
     <div class="bar-chart">
       <?php $maxCount = max($services); foreach (array_slice($services, 0, 6, true) as $svc => $cnt): ?>
       <div class="bar-row">
@@ -151,32 +158,41 @@ tr:hover td{background:rgba(255,255,255,.015)}
   <?php endif; ?>
 
   <div class="filter-bar">
-    <input class="search-inp" type="text" id="histSearch" placeholder="Search service…" oninput="filterHistory()">
-    <select class="filter-select" id="histStatus" onchange="filterHistory()">
-      <option value="">All Statuses</option>
-      <option value="pending">Pending</option>
-      <option value="confirmed">Confirmed</option>
-      <option value="in_progress">In Progress</option>
-      <option value="completed">Completed</option>
-      <option value="cancelled">Cancelled</option>
-    </select>
-    <select class="filter-select" id="histYear" onchange="filterHistory()">
-      <option value="">All Years</option>
-      <?php
-        $years = array_unique(array_map(fn($b) => date('Y', strtotime($b['booking_date'])), $bookings));
-        rsort($years);
-        foreach ($years as $yr) echo "<option value='$yr'>$yr</option>";
-      ?>
-    </select>
-    <span id="histCount" style="font-size:.72rem;color:var(--text-muted);margin-left:.3rem"></span>
+    <div class="filter-item">
+      <label class="filter-label">Search</label>
+      <input class="search-inp" type="text" id="histSearch" placeholder="Search service…" oninput="filterHistory()">
+    </div>
+    <div class="filter-item">
+      <label class="filter-label">Status</label>
+      <select class="filter-select" id="histStatus" onchange="filterHistory()">
+        <option value="">All Statuses</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="in_progress">In Progress</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label class="filter-label">Year</label>
+      <select class="filter-select" id="histYear" onchange="filterHistory()">
+        <option value="">All Years</option>
+        <?php
+          $years = array_unique(array_map(fn($b) => date('Y', strtotime($b['booking_date'])), $bookings));
+          rsort($years);
+          foreach ($years as $yr) echo "<option value='$yr'>$yr</option>";
+        ?>
+      </select>
+    </div>
+    <span id="histCount" style="margin-left:auto; font-size:.72rem; color:var(--text-muted); font-weight:500;"></span>
   </div>
 
   <div class="table-container">
     <?php if (empty($bookings)): ?>
-      <div class="empty">
-        <div style="font-size:2.5rem;margin-bottom:.8rem">🔧</div>
-        No services booked yet.<br><br>
-        <a href="dashboard.php?section=book" class="btn btn-gold">Book Your First Service</a>
+      <div class="empty-state">
+        <div style="font-size:3rem;margin-bottom:1rem;opacity:0.6;"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+        <p>No services booked yet.</p>
+        <a href="dashboard.php?section=book" class="btn btn-gold" style="margin-top:1.5rem">Book Your First Service</a>
       </div>
     <?php else: ?>
     <table id="histTable">
@@ -204,11 +220,13 @@ tr:hover td{background:rgba(255,255,255,.015)}
             data-year="<?= date('Y', strtotime($b['booking_date'])) ?>">
           <td style="color:var(--text-muted);font-size:.7rem">#<?= $b['booking_id'] ?></td>
           <td>
-            <div class="svc-name"><?= htmlspecialchars($b['service_name']) ?></div>
-            <div class="svc-date">~<?= (int)$b['duration_min'] ?> min</div>
-            <?php if (!empty($b['v_make'])): ?>
-            <div style="font-size:.62rem;color:var(--text-muted);margin-top:.15rem">🚗 <?= htmlspecialchars($b['v_year'].' '.$b['v_make'].' '.$b['v_model'].(!empty($b['v_nickname']) ? ' &quot;'.$b['v_nickname'].'&quot;' : '')) ?></div>
-            <?php endif; ?>
+            <div class="svc-info">
+              <div class="svc-main"><?= htmlspecialchars($b['service_name']) ?></div>
+              <div class="svc-meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Est. <?= (int)$b['duration_min'] ?> min</div>
+              <?php if (!empty($b['v_make'])): ?>
+              <div class="svc-meta" style="color:var(--text-muted)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg> <?= htmlspecialchars($b['v_year'].' '.$b['v_make'].' '.$b['v_model']) ?></div>
+              <?php endif; ?>
+            </div>
           </td>
           <td>
             <div><?= $bDate ?></div>
@@ -216,14 +234,14 @@ tr:hover td{background:rgba(255,255,255,.015)}
           </td>
           <td><span class="badge badge-<?= $b['status'] ?>"><?= str_replace('_', ' ', $b['status']) ?></span></td>
           <td><span class="badge badge-<?= $payStatus ?>"><?= $payStatus ?></span></td>
-          <td class="amount">
+          <td class="amount-val">
             <?= $b['amount'] ? '$' . number_format((float)$b['amount'], 2) : '—' ?>
           </td>
           <td>
             <?php if ($payStatus === 'successful'): ?>
-              <a href="invoice.php?booking_id=<?= $b['booking_id'] ?>" class="btn btn-outline" style="font-size:.62rem;padding:.3rem .7rem">🧾 Invoice</a>
+              <a href="invoice.php?booking_id=<?= $b['booking_id'] ?>" class="btn btn-outline" style="font-size:.62rem;padding:.3rem .7rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Invoice</a>
             <?php elseif ($payStatus === 'pending' && $b['status'] !== 'cancelled'): ?>
-              <a href="payment.php?booking_id=<?= $b['booking_id'] ?>" class="btn btn-gold" style="font-size:.62rem;padding:.3rem .7rem">Pay</a>
+              <a href="payment.php?booking_id=<?= $b['booking_id'] ?>" class="btn btn-gold" style="font-size:.62rem;padding:.3rem .7rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> Pay</a>
             <?php endif; ?>
           </td>
         </tr>

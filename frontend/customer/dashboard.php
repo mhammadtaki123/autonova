@@ -188,38 +188,38 @@ $avatar  = htmlspecialchars($_dbRow['profile_picture'] ?? '');
   <nav class="s-nav">
     <div class="nav-section">Main</div>
     <div class="nav-item active" onclick="nav('overview',this)">
-      <span class="ni">⊞</span> Overview
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span> Overview
     </div>
     <div class="nav-section">Services</div>
     <div class="nav-item" onclick="nav('browse',this)">
-      <span class="ni">🔍</span> Browse Services
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span> Browse Services
     </div>
     <div class="nav-item" onclick="nav('book',this)">
-      <span class="ni">📅</span> Book Appointment
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span> Book Appointment
     </div>
     <div class="nav-section">My Activity</div>
     <div class="nav-item" onclick="nav('bookings',this)">
-      <span class="ni">📋</span> My Bookings
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> My Bookings
     </div>
     <div class="nav-item" onclick="nav('track',this)">
-      <span class="ni">📍</span> Track Progress
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="11" r="3"></circle></svg></span> Track Progress
     </div>
     <div class="nav-item" onclick="nav('payments',this)">
-      <span class="ni">💳</span> Payments
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></span> Payments
     </div>
     <div class="nav-item" onclick="window.location.href='history.php'">
-      <span class="ni">🗄</span> Service History
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span> Service History
     </div>
     <div class="nav-section">Account</div>
     <div class="nav-item" onclick="nav('vehicles',this)">
-      <span class="ni">🚗</span> My Vehicles
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></span> My Vehicles
     </div>
     <div class="nav-item" onclick="nav('notifications',this)" id="ni-notifications">
-      <span class="ni">🔔</span> Notifications
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span> Notifications
       <span id="notifBadge" style="display:none;margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:#e74c3c;color:var(--text-primary);font-size:.58rem;font-weight:700;align-items:center;justify-content:center;padding:0 4px"></span>
     </div>
     <div class="nav-item" onclick="nav('profile',this)">
-      <span class="ni">👤</span> My Profile
+      <span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span> My Profile
     </div>
   </nav>
   <div class="s-foot">
@@ -238,8 +238,14 @@ $avatar  = htmlspecialchars($_dbRow['profile_picture'] ?? '');
       </div>
     </div>
     <div style="display:flex;gap:.6rem">
-      <button class="btn btn-outline" onclick="nav('browse',null)">Browse Services</button>
-      <button class="btn btn-gold"    onclick="nav('book',null)">Book Now</button>
+      <button class="btn btn-outline" onclick="nav('browse',null)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Browse Services
+      </button>
+      <button class="btn btn-gold" onclick="nav('book',null)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Book Now
+      </button>
     </div>
   </header>
   <div class="content" id="content"></div>
@@ -364,19 +370,22 @@ async function renderOverview() {
   <div class="section-inner">
     <div class="stats-grid">
       <div class="stat-card gold"><div class="stat-label">Total Bookings</div>
-        <div class="stat-value">${total}</div><div class="stat-sub">${active} active</div><div class="stat-icon">📋</div></div>
+        <div class="stat-value">${total}</div><div class="stat-sub">${active} active</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div></div>
       <div class="stat-card blue"><div class="stat-label">Active Services</div>
-        <div class="stat-value">${active}</div><div class="stat-sub">In progress or confirmed</div><div class="stat-icon">🔧</div></div>
+        <div class="stat-value">${active}</div><div class="stat-sub">In progress or confirmed</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div></div>
       <div class="stat-card green"><div class="stat-label">Completed</div>
-        <div class="stat-value">${done}</div><div class="stat-sub">Services finished</div><div class="stat-icon">✓</div></div>
+        <div class="stat-value">${done}</div><div class="stat-sub">Services finished</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
       <div class="stat-card gold"><div class="stat-label">Total Spent</div>
-        <div class="stat-value">$${spent.toFixed(0)}</div><div class="stat-sub">Across all services</div><div class="stat-icon">💳</div></div>
+        <div class="stat-value">$${spent.toFixed(0)}</div><div class="stat-sub">Across all services</div><div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></div></div>
     </div>
     <div class="two-col">
       <div class="table-container" >
         <div class="table-header">
           <div class="table-title">Recent Bookings</div>
-          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)">View All</button>
+          <button class="btn btn-outline btn-sm" onclick="nav('bookings',null)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            View All
+          </button>
         </div>
         <table class="data-table"><thead><tr><th>Service</th><th>Date</th><th>Status</th><th></th></tr></thead>
         <tbody>
@@ -390,9 +399,9 @@ async function renderOverview() {
             <td>
               <div style="display:flex;gap:.3rem;min-height:30px;align-items:center">
                 ${['pending','confirmed','in_progress'].includes(status)
-                  ? `<button class="btn btn-blue btn-sm" onclick="nav('track',null)">Track</button>` : ''}
+                  ? `<button class="btn btn-blue btn-sm" onclick="nav('track',null)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="11" r="3"></circle></svg> Track</button>` : ''}
                 ${b.payment_status === 'pending' && status !== 'cancelled'
-                  ? `<a class="btn btn-gold btn-sm" href="payment.php?booking_id=${b.booking_id}">Pay</a>` : ''}
+                  ? `<a class="btn btn-gold btn-sm" href="payment.php?booking_id=${b.booking_id}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> Pay</a>` : ''}
               </div>
             </td>
           </tr>`;
@@ -404,15 +413,15 @@ async function renderOverview() {
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;color:var(--text-primary);margin-bottom:1rem">Quick Actions</div>
           <div style="display:flex;flex-direction:column;gap:.55rem">
             ${[
-              ['📅','Book a New Service','book'],
-              ['🔍','Browse All Services','browse'],
-              ['📍','Track My Vehicles','track'],
-              ['💳','View Payments','payments'],
+              ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>','Book a New Service','book'],
+              ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>','Browse All Services','browse'],
+              ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="11" r="3"></circle></svg>','Track My Vehicles','track'],
+              ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>','View Payments','payments'],
             ].map(([ic,lbl,sec]) => `
             <button onclick="nav('${sec}',null)"
               style="display:flex;align-items:center;gap:.75rem;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:6px;padding:.7rem .9rem;cursor:pointer;transition:all .2s;width:100%;text-align:left;color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:.78rem"
               onmouseover="this.style.borderColor='rgba(201,168,76,.25)'" onmouseout="this.style.borderColor='var(--border-subtle)'">
-              <span style="font-size:1rem">${ic}</span>${lbl}
+              <div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--accent)">${ic}</div>${lbl}
             </button>`).join('')}
           </div>
         </div>
@@ -714,11 +723,11 @@ function updateBookSummary() {
       ...(bookState.vehicleLabel ? [['Vehicle', bookState.vehicleLabel, '🚗']] : []),
       ...(notes ? [['Notes', notes, '📝']] : [])
     ].map(([k,v,ic]) => `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--border-subtle)">
       <div style="display:flex;align-items:center;gap:.45rem;font-size:.72rem;color:var(--text-muted)">
         <span>${ic}</span>${escHtml(k)}
       </div>
-      <span style="font-size:.8rem;color:${k==='Time' && !bookState.time ? 'var(--danger)' : '#fff'};text-align:right;max-width:220px">${escHtml(v)}</span>
+      <span style="font-size:.8rem;color:${k==='Time' && !bookState.time ? 'var(--danger)' : 'var(--text-primary)'};text-align:right;max-width:220px">${escHtml(v)}</span>
     </div>`).join('')}
     <div style="display:flex;justify-content:space-between;align-items:center;padding-top:.9rem;margin-top:.3rem">
       <span style="font-size:.62rem;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase">Total Due</span>
@@ -813,7 +822,7 @@ async function renderBookings() {
         ${paymentStatus === 'pending' && bookingStatus !== 'cancelled'
           ? `<a class="btn btn-gold btn-sm" href="payment.php?booking_id=${b.booking_id}">Pay</a>` : ''}
         ${['pending','confirmed'].includes(bookingStatus)
-          ? `<button class="btn btn-outline btn-sm" style="border-color:rgba(100,180,255,.3);color:#64b4ff" onclick="rescheduleBooking(${jsValue(b.booking_id)}, ${jsValue(b.booking_date)}, ${jsValue(b.booking_time)})">Reschedule</button>` : ''}
+          ? `<button class="btn btn-outline btn-sm" style="border-color:var(--info);color:var(--info)" onclick="rescheduleBooking(${jsValue(b.booking_id)}, ${jsValue(b.booking_date)}, ${jsValue(b.booking_time)})">Reschedule</button>` : ''}
         ${['pending','confirmed'].includes(bookingStatus)
           ? `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.booking_id})">Cancel</button>` : ''}
         ${bookingStatus === 'completed' && !parseInt(b.has_review||0)
@@ -1208,12 +1217,12 @@ async function doChangePassword() {
 
   if (!cur || !n1 || !n2) {
     showAlert('cpAlert', 'Please fill in all fields.');
-    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
     return;
   }
   if (n1 !== n2) {
     showAlert('cpAlert', 'New passwords do not match.');
-    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
     return;
   }
 
@@ -1229,7 +1238,7 @@ async function doChangePassword() {
     closeModal();
   } else {
     showAlert('cpAlert', d.message || 'Failed to change password.');
-    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
   }
 }
 
@@ -1317,7 +1326,7 @@ async function saveProfile() {
 
   if (!name) {
     alert.textContent = 'Full name cannot be empty.';
-    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
     return;
   }
 
@@ -1339,7 +1348,7 @@ async function saveProfile() {
     setTimeout(() => alert.style.display = 'none', 3000);
   } else {
     alert.textContent = d.message || 'Failed to update. Please try again.';
-    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f08080';
+    alert.style.cssText = 'display:block;padding:.7rem 1rem;border-radius:6px;font-size:.78rem;background:var(--bg-tertiary);border:1px solid var(--danger);color:var(--danger)';
   }
 
   btn.disabled = false;

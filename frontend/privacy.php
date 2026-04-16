@@ -10,7 +10,7 @@ $dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy — Autonova</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../frontend/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 <style>
 
 *{box-sizing:border-box;margin:0;padding:0}

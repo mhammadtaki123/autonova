@@ -162,6 +162,10 @@ html {
     -moz-osx-font-smoothing: grayscale;
 }
 
+[onclick], .clickable {
+    cursor: pointer;
+}
+
 body {
     background: var(--bg-primary);
     font-family: var(--font-body);

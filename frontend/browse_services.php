@@ -123,21 +123,15 @@ function serviceIcon(string $name): string {
         }
         .filter-count { font-size: .78rem; color: var(--text-muted); }
         .search-input {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-subtle);
-    font-size: var(--text-sm);
             background: var(--bg-secondary); border: 1px solid var(--border-light);
             color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: .83rem;
             padding: .6rem 1rem; border-radius: 5px; outline: none;
             width: 220px; transition: border-color .2s;
         }
         .search-input:focus { border-color: rgba(201,168,76,.4); }
-        .search-input::placeholder { color: #3d4657; }
+        .search-input::placeholder { color: var(--text-muted); }
 
         .sort-select {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-subtle);
-    font-size: var(--text-sm);
             background: var(--bg-secondary); border: 1px solid var(--border-light);
             color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: .78rem;
             padding: .6rem .9rem; border-radius: 5px; outline: none; cursor: pointer;
@@ -211,15 +205,19 @@ function serviceIcon(string $name): string {
 
         .cta-banner {
             margin-top: 3.5rem; padding: 2.5rem;
-            background: linear-gradient(135deg, #131c2e, #1a2540);
-            border: 1px solid rgba(201,168,76,.1); border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle); border-radius: 10px;
             display: flex; align-items: center; justify-content: space-between;
             flex-wrap: wrap; gap: 1.5rem; position: relative; overflow: hidden;
+            transition: background .3s, border-color .3s;
+        }
+        [data-theme="dark"] .cta-banner {
+            background: linear-gradient(135deg, #131c2e, #1a2540);
         }
         .cta-banner::before {
             content: ''; position: absolute; right: -50px; top: 50%; transform: translateY(-50%);
             width: 200px; height: 200px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(201,168,76,.05), transparent 70%);
+            background: radial-gradient(circle, rgba(201,168,76, 0.08), transparent 70%);
         }
         .cta-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--text-primary); }
         .cta-sub   { font-size: .78rem; color: var(--text-muted); margin-top: .3rem; }

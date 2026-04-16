@@ -10,7 +10,7 @@ $dash = $loggedIn ? (isAdmin() ? 'admin/dashboard.php' : 'customer/dashboard.php
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About — Autonova</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../frontend/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 <style>
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -104,7 +104,16 @@ body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--t
 .step-title{font-size:.85rem;color:var(--text-primary);font-weight:400;margin-bottom:.3rem}
 .step-desc{font-size:.77rem;color:var(--text-muted);line-height:1.65}
 
-.cta-band{background:linear-gradient(135deg,#131c2e,#1a2540);border-top:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);padding:4rem 2rem;text-align:center}
+.cta-band{
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 4rem 2rem; text-align: center;
+    transition: background .3s, border-color .3s;
+}
+[data-theme="dark"] .cta-band {
+    background: linear-gradient(135deg,#131c2e,#1a2540);
+}
 .cta-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--text-primary);margin-bottom:.7rem}
 .cta-sub{font-size:.83rem;color:var(--text-muted);margin-bottom:1.8rem}
 
@@ -129,16 +138,19 @@ body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--t
   </div>
 </nav>
 
-<section class="hero"><div class="hero-content">
-  <div class="hero-eyebrow">About Autonova</div>
-  <h1 class="hero-title">Vehicle repair, <em>reimagined</em> for the modern driver.</h1>
-  <p class="hero-sub">We built Autonova because booking a car service should be as seamless as booking a flight — transparent pricing, real-time progress, and zero surprises.</p>
-  <div class="hero-cta">
-    <?php if (!$loggedIn): ?>
-      <a href="register.php" class="btn-primary">Create Free Account</a>
-    <?php endif; ?>
-    <a href="contact.php" class="btn-secondary">Get in Touch</a>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">About Autonova</div>
+    <h1 class="hero-title">Vehicle repair, <em>reimagined</em> for the modern driver.</h1>
+    <p class="hero-sub">We built Autonova because booking a car service should be as seamless as booking a flight — transparent pricing, real-time progress, and zero surprises.</p>
+    <div class="hero-cta">
+      <?php if (!$loggedIn): ?>
+        <a href="register.php" class="btn-primary">Create Free Account</a>
+      <?php endif; ?>
+      <a href="contact.php" class="btn-secondary">Get in Touch</a>
+    </div>
   </div>
+</section>
 </div></section>
 
 <div class="stats-bar">
@@ -162,10 +174,10 @@ body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--t
     <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:12px;padding:2rem;display:flex;flex-direction:column;gap:1rem">
       <?php
       $pillars = [
-        ['🔍','Transparent Pricing','Fixed prices, no hidden fees. You see the full cost before you book — always.'],
-        ['⏱','On-Time Service','We respect your schedule. Slots are limited so your appointment is never rushed.'],
-        ['📍','Live Progress Tracking','Watch every repair stage in real time, right from your dashboard.'],
-        ['🛡','Certified Technicians','Every technician is vetted, trained, and reviewed after each service.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>','Transparent Pricing','Fixed prices, no hidden fees. You see the full cost before you book — always.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>','On-Time Service','We respect your schedule. Slots are limited so your appointment is never rushed.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="11" r="3"></circle></svg>','Live Progress Tracking','Watch every repair stage in real time, right from your dashboard.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>','Certified Technicians','Every technician is vetted, trained, and reviewed after each service.'],
       ];
       foreach ($pillars as [$icon,$title,$desc]): ?>
       <div style="display:flex;gap:.9rem;align-items:flex-start;padding:.9rem;background:var(--bg-tertiary);border-radius:7px">
@@ -187,12 +199,12 @@ body{background:var(--bg-primary);font-family:'DM Sans',sans-serif;color:var(--t
     <div class="values-grid">
       <?php
       $values = [
-        ['🤝','Honesty','We tell you exactly what your vehicle needs — nothing more, nothing less. No upselling, no surprises.'],
-        ['⚡','Efficiency','Your time is valuable. We streamline every touchpoint, from booking to final collection.'],
-        ['🔬','Precision','Our technicians follow strict standards for every job, regardless of complexity.'],
-        ['👥','Customer First','Every feature in our platform was built around real customer pain points.'],
-        ['🔒','Security','Your personal data and payment details are protected with industry-standard encryption.'],
-        ['📈','Continuous Improvement','We actively collect feedback after every service and use it to get better.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>','Honesty','We tell you exactly what your vehicle needs — nothing more, nothing less. No upselling, no surprises.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>','Efficiency','Your time is valuable. We streamline every touchpoint, from booking to final collection.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l10 10-10 10L2 12z"></path></svg>','Precision','Our technicians follow strict standards for every job, regardless of complexity.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-3-3.87M9 21v-2a4 4 0 0 1 3-3.87M16 3.13a4 4 0 0 1 0 7.75M8 3.13a4 4 0 0 0 0 7.75"></path></svg>','Customer First','Every feature in our platform was built around real customer pain points.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>','Security','Your personal data and payment details are protected with industry-standard encryption.'],
+        ['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>','Continuous Improvement','We actively collect feedback after every service and use it to get better.'],
       ];
       foreach ($values as [$icon,$name,$desc]): ?>
       <div class="value-card">

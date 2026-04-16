@@ -22,30 +22,26 @@
 
 ## Overview
 
-Autonova is a vehicle repair shop management system with two user roles — **Customer** and **Admin**. Customers can browse services, book appointments, pay online, track repair progress in real time, and leave reviews. Admins manage bookings, assign technicians, moderate reviews, and monitor shop performance through a live dashboard.
+Autonova is a premium vehicle repair shop management system with a modernized, theme-aware design system. Featuring two user roles — **Customer** and **Admin**, customers can browse services, book appointments via an intuitive wizard, track repair progress in real time, and manage their service history. Admins wield full control over the marketplace, technicians, and financial reporting through a high-performance management dashboard.
 
 ---
 
 ## Features
 
 ### Customer
-- Register & log in with bcrypt-secured credentials
-- Browse all available repair services with live star ratings
-- Book appointments via a 3-step wizard (service → date/time → confirm)
-- Manage up to 5 registered vehicles, linked to bookings
-- Pay via Credit Card, Debit Card, Whish/Online Transfer, or Cash on Arrival
-- Track repair progress in real time (auto-refreshes every 30 seconds)
-- Reschedule or cancel pending/confirmed bookings
-- Request refunds on completed payments
-- Leave star reviews on completed bookings (pending admin approval)
-- In-app notification inbox with unread badge counter
-- Upload/remove profile photo
-- Full service history and invoice download
-- **Premium Design System**: Full support for Light and Dark modes with persistent theme memory
-- **Secure Account Management**: Change password directly from the dashboard (requires current password verification)
+- **Premium UI/UX**: Cohesive glassmorphism-inspired design with persistent Light/Dark mode.
+- **100% SVG Icons**: Professional, platform-independent icon set (no OS-native emojis).
+- **Booking Wizard**: 3-step high-performance appointment scheduler.
+- **Real-Time Tracking**: Live timeline that auto-refreshes every 30 seconds.
+- **Vehicle Vault**: Manage up to 5 registered vehicles linked directly to service records.
+- **Secure Auth**: bcrypt-secured credentials and on-site password rotation.
+- **Financial Control**: Request refunds and download printable invoices (PDF-styled).
 
 ### Admin
-- Live overview dashboard with KPI stat cards (bookings, revenue, pending, refunds)
+- Live overview dashboard with modernized KPI stat cards (bookings, revenue, pending, refunds)
+- **100% SVG Icons**: Fully standardized management interface (no legacy emojis)
+- **Theme-Aware Forms**: Glassmorphism-integrated inputs, selects, and textareas
+- **Refined Data Tables**: Improved readability with defined borders and hover states
 - Manage all bookings — approve, update status, assign technicians, cancel
 - Add progress updates per booking (visible to customer in real time)
 - Manage customers — view profiles, booking history, activate/deactivate accounts
@@ -414,8 +410,8 @@ All backend files accept `action` via `$_POST['action']` (POST) or `$_GET['actio
 
 - **Payment gateway is simulated.** `simulateGateway()` in `backend/payment.php` always returns success. Replace with a real Stripe or PayPal integration before going live.
 - **No email notifications.** All notifications are in-app only. A production deployment should add PHP Mailer (SMTP) for confirmation emails.
-- **Single timezone.** All timestamps are stored and displayed in the server's local timezone. Add user timezone support for multi-region deployments.
-- **No image storage for services.** Service photos are not supported; icons are emoji-based. Add an image upload handler for a production catalogue.
+- **Single timezone.** All timestamps are stored and displayed in the system's local timezone.
+- **Fixed Navbar Clearance.** All pages utilize a standardized 160px top-offset to prevent content occlusion.
 - **Session-based auth only.** There is no JWT or API token system. The backend is not suitable as a public REST API without adding proper token authentication.
 - **5-vehicle limit is enforced client-side.** The backend does not enforce the 5-vehicle maximum — a malicious POST request could exceed it. Add a server-side count check in `vehicles.php`.
 
