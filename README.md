@@ -17,6 +17,31 @@
 - [How It Works](#how-it-works)
 - [API Reference](#api-reference)
 - [Known Limitations](#known-limitations)
+- [Recent Updates (design-refactor)](#recent-updates-design-refactor)
+
+---
+
+## Recent Updates (design-refactor)
+
+This branch introduces a comprehensive modernization of the Autonova platform, shifting from legacy styles to a premium, glassmorphism-inspired design system.
+
+### Visual & UX Overhaul
+- **Brand New Design System**: Implemented a cohesive visual language using CSS variables for high flexibility and performance.
+- **Glassmorphism Aesthetic**: Added subtle blurs, translucent backgrounds, and refined borders across all dashboard components.
+- **100% SVG Iconography**: Replaced all emojis and legacy icons with professional, theme-aware SVGs from the Lucide/Feather set.
+- **Premium Hero Section**: Redesigned the landing page with dynamic mesh gradients, animated orbs, and improved CTA clarity.
+
+### Functional Enhancements
+- **Settings Dashboard Tab**: Added a unified "Settings" module to both Admin and Customer dashboards.
+  - **Customer Settings**: Manage profile info, avatar uploads, and secure password rotation.
+  - **Admin Settings**: Manage administrator profile details and account security.
+- **Theme Persistence Engine**: A robust JavaScript engine that saves user theme preferences to `localStorage` and applies them instantly without "flash" on page load.
+- **Refined Data Tables**: Standardized badge styles (`badge-active`, `badge-confirmed`) and improved table readability with hover states and subtle borders.
+
+### Architectural Improvements
+- **CSS Consolidation**: Extracted fragmented inline styles into a centralized, performant `style.css`.
+- **Backend Security**: Reinforced the `backend/auth.php` handler for secure password rotation requiring current credential verification.
+- **Code Cleanup**: Removed unused legacy components and directories to streamline the project structure.
 
 ---
 
